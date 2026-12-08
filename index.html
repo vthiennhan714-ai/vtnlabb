@@ -4,14 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VTN LAB | Hệ sinh thái Vật Lý Số & Phòng Thí Nghiệm Ảo (10–12)</title>
-  <!-- Google Fonts: Scientific & Monospace -->
+  <title>VTN LAB | Hệ sinh thái Vật Lý Số & 16 Mô Hình Thí Nghiệm (10–12)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- KaTeX CSS & JS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <style>
@@ -28,23 +25,23 @@
       background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     }
     .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
-    .katex { font-size: 1.08em; color: #f8fafc; }
+    .katex { font-size: 1.07em; color: #f8fafc; }
     .glass-panel {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(56, 189, 248, 0.18);
-      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.5);
+      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.55);
     }
     .lab-card {
       background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: all 0.22s ease;
     }
     .lab-card:hover {
       border-color: rgba(34, 211, 238, 0.45);
-      box-shadow: 0 0 24px rgba(6, 182, 212, 0.12);
-      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.12);
+      transform: translateY(-1px);
     }
     .tab-active {
       background: linear-gradient(135deg, #0284c7, #4f46e5);
@@ -52,13 +49,9 @@
       border-color: rgba(56, 189, 248, 0.6);
       box-shadow: 0 0 18px rgba(14, 165, 233, 0.35);
     }
-    @keyframes orbit-spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    @keyframes orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .atom-spin { animation: orbit-spin 14s linear infinite; transform-origin: center; }
     .atom-spin-rev { animation: orbit-spin 10s linear infinite reverse; transform-origin: center; }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #050914; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
@@ -70,10 +63,8 @@
   <!-- HEADER -->
   <header class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur-xl border-b border-cyan-500/20 shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <!-- BRAND: VTN LAB -->
       <div class="flex items-center gap-3.5">
         <div class="relative w-11 h-11 rounded-xl bg-slate-900 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.3)]">
-          <!-- Custom Quantum Atom SVG -->
           <svg viewBox="0 0 64 64" class="w-8 h-8">
             <circle cx="32" cy="32" r="4.5" fill="#22d3ee" />
             <ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#38bdf8" stroke-width="2" class="atom-spin" />
@@ -83,44 +74,27 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-xl font-bold tracking-wider bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-              VTN LAB
-            </h1>
-            <span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-              v2.0 • 10–12
-            </span>
+            <h1 class="text-xl font-bold tracking-wider bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">VTN LAB</h1>
+            <span class="text-[10px] font-mono-tech uppercase px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">16 Mô Hình Lab</span>
           </div>
-          <p class="text-xs text-slate-400">Phòng thí nghiệm Vật lí số • Tư duy bản chất • Chuẩn GDPT 2018</p>
+          <p class="text-xs text-slate-400">Hệ sinh thái Vật lí số & Thí nghiệm ảo 10–12 • Chuẩn GDPT 2018</p>
         </div>
       </div>
 
-      <!-- NAVIGATION TABS -->
       <nav class="flex flex-wrap gap-1.5" id="main-nav">
-        <button onclick="switchTab('knowledge')" data-tab="knowledge" class="nav-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent transition flex items-center gap-1.5">
-          <span>⚛️</span> Kiến thức & Sơ đồ
-        </button>
-        <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5">
-          <span>🎯</span> Bài tập & Đề thi
-        </button>
-        <button onclick="switchTab('sim')" data-tab="sim" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5">
-          <span>🔬</span> Mô phỏng Ảo
-        </button>
-        <button onclick="switchTab('calc')" data-tab="calc" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5">
-          <span>🧮</span> Máy tính & Đơn vị
-        </button>
-        <button onclick="switchTab('community')" data-tab="community" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5">
-          <span>⚡</span> Bẫy & Hỏi đáp
-        </button>
+        <button onclick="switchTab('knowledge')" data-tab="knowledge" class="nav-btn tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-transparent transition flex items-center gap-1.5"><span>⚛️</span> Kiến thức & Sơ đồ</button>
+        <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5"><span>🎯</span> Bài tập & Đề thi</button>
+        <button onclick="switchTab('sim')" data-tab="sim" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5"><span>🔬</span> Phòng Lab (16 Mô hình)</button>
+        <button onclick="switchTab('calc')" data-tab="calc" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5"><span>🧮</span> Máy tính & Đơn vị</button>
+        <button onclick="switchTab('community')" data-tab="community" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 border border-transparent transition flex items-center gap-1.5"><span>⚡</span> Bẫy & Hỏi đáp</button>
       </nav>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
     <!-- ==================== TAB 1: KIẾN THỨC & SƠ ĐỒ TƯ DUY ==================== -->
     <section id="tab-knowledge" class="tab-panel space-y-6">
-      <!-- Grade selector -->
       <div class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex flex-wrap gap-2" id="grade-buttons">
           <button onclick="selectGrade(10)" data-grade="10" class="grade-btn bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(6,182,212,0.3)]">Vật lí 10</button>
@@ -129,29 +103,24 @@
         </div>
         <div class="text-xs text-cyan-200/90 bg-cyan-950/50 border border-cyan-500/30 px-3.5 py-2 rounded-xl flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          <span><strong>Hệ thống VTN LAB:</strong> Cô đọng định luật, <em>điều kiện biên</em> và <em>thứ nguyên SI</em>.</span>
+          <span>Bấm vào chủ đề để xem công thức, <em>điều kiện áp dụng</em> & mở mô phỏng trực tiếp.</span>
         </div>
       </div>
 
-      <!-- Interactive Mindmap -->
       <div class="glass-panel p-5 rounded-2xl">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
-            <span class="text-cyan-400">◈</span> Sơ đồ tư duy & Mạch liên kết Vật lí
-          </h2>
+          <h2 class="text-base font-bold text-slate-100 flex items-center gap-2"><span class="text-cyan-400">◈</span> Sơ đồ tư duy & Mạch liên kết Vật lí</h2>
           <span id="mindmap-grade-label" class="text-xs font-mono-tech font-semibold px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">Lớp 10</span>
         </div>
         <div id="mindmap-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
-      <!-- Topic Detail & Formula Cards -->
       <div id="topic-detail-container" class="glass-panel p-6 rounded-2xl space-y-5"></div>
 
-      <!-- Constants Handbook -->
       <div class="glass-panel p-6 rounded-2xl">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <h2 class="text-base font-bold text-slate-100">📘 Sổ tay Hằng số Vũ trụ & Lưu ý Đơn vị SI</h2>
-          <input id="constant-search" oninput="renderConstants()" type="text" placeholder="Tra cứu nhanh (Planck, khí, g, c...)" class="px-3.5 py-2 bg-slate-950/80 border border-slate-700 text-slate-100 rounded-xl text-sm w-full sm:w-72 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400" />
+          <input id="constant-search" oninput="renderConstants()" type="text" placeholder="Tra cứu nhanh (Planck, khí, g, c...)" class="px-3.5 py-2 bg-slate-950/80 border border-slate-700 text-slate-100 rounded-xl text-sm w-full sm:w-72 focus:outline-none focus:border-cyan-400" />
         </div>
         <div class="overflow-x-auto rounded-xl border border-slate-800">
           <table class="w-full text-sm text-left border-collapse">
@@ -185,17 +154,12 @@
             <option value="Vận dụng">Vận dụng</option>
             <option value="Vận dụng cao">Vận dụng cao</option>
           </select>
-          <button onclick="gradeAllQuiz()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(16,185,129,0.3)] transition">
-            ✓ Chấm điểm ngay
-          </button>
-          <button onclick="resetQuiz()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3.5 py-2 rounded-xl text-sm font-medium transition">
-            Làm lại
-          </button>
+          <button onclick="gradeAllQuiz()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-[0_0_15px_rgba(16,185,129,0.3)] transition">✓ Chấm điểm ngay</button>
+          <button onclick="resetQuiz()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 px-3.5 py-2 rounded-xl text-sm font-medium transition">Làm lại</button>
         </div>
       </div>
 
-      <!-- Score Banner -->
-      <div id="quiz-score-banner" class="hidden bg-gradient-to-r from-cyan-900/80 via-indigo-900/80 to-slate-900/90 border border-cyan-400/40 text-white p-5 rounded-2xl shadow-[0_0_25px_rgba(6,182,212,0.2)] flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div id="quiz-score-banner" class="hidden bg-gradient-to-r from-cyan-900/80 via-indigo-900/80 to-slate-900/90 border border-cyan-400/40 text-white p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
         <div>
           <p class="text-xs font-mono-tech uppercase tracking-wider text-cyan-300 font-semibold">Kết quả đánh giá VTN LAB</p>
           <p id="quiz-score-text" class="text-2xl font-bold text-white mt-0.5"></p>
@@ -206,144 +170,68 @@
       <div id="quiz-list" class="space-y-5"></div>
     </section>
 
-    <!-- ==================== TAB 3: MÔ PHỎNG TRỰC QUAN (VTN PHYSICS LAB) ==================== -->
-    <section id="tab-sim" class="tab-panel hidden space-y-6">
-      <div class="glass-panel p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg font-bold text-slate-100 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            VTN Virtual Lab (Giải số học RK4 thời gian thực)
-          </h2>
-          <p class="text-xs text-slate-400">Thay đổi biến số vật lí và quan sát quỹ đạo + đồ thị trên màn hình máy hiện sóng.</p>
+    <!-- ==================== TAB 3: PHÒNG THÍ NGHIỆM ẢO (16 MÔ HÌNH 10-11) ==================== -->
+    <section id="tab-sim" class="tab-panel hidden space-y-5">
+      <!-- Lab Catalog Selector -->
+      <div class="glass-panel p-4 rounded-2xl space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-100 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              VTN Virtual Lab • Trọn bộ Mô hình Thí nghiệm Lớp 10 & 11
+            </h2>
+            <p class="text-xs text-slate-400">Chọn mô hình thí nghiệm bên dưới để thao tác trực tiếp thông số và quan sát bản chất vật lí.</p>
+          </div>
+          <div class="flex gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800 self-start">
+            <button onclick="filterSimGrade('all')" id="sim-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white">Tất cả (16)</button>
+            <button onclick="filterSimGrade(10)" id="sim-filter-10" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">Lớp 10 (9)</button>
+            <button onclick="filterSimGrade(11)" id="sim-filter-11" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">Lớp 11 (7)</button>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="selectSim('projectile')" id="btn-sim-projectile" class="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.3)]">
-            1. Chuyển động Ném xiên (Lớp 10)
-          </button>
-          <button onclick="selectSim('shm')" id="btn-sim-shm" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">
-            2. Con lắc Lò xo & Cơ năng (Lớp 11)
-          </button>
-        </div>
+
+        <!-- Catalog Pills -->
+        <div id="sim-catalog" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1"></div>
       </div>
 
-      <!-- SIM 1: PROJECTILE MOTION -->
-      <div id="sim-projectile-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Unified Workbench -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Controls + Telemetry + Theory -->
         <div class="lg:col-span-4 glass-panel p-5 rounded-2xl space-y-4">
-          <h3 class="font-bold text-cyan-300 border-b border-slate-800 pb-2 text-sm uppercase tracking-wider">🎛️ Bảng điều khiển Ném xiên</h3>
-
-          <div>
-            <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Vận tốc ban đầu $v_0$:</span><strong id="val-v0" class="text-cyan-400 font-mono-tech">25 m/s</strong></div>
-            <input id="sim-v0" type="range" min="5" max="45" step="1" value="25" oninput="updateProjLabels()" class="w-full accent-cyan-400" />
+          <div class="border-b border-slate-800 pb-3">
+            <span id="lab-badge" class="text-[11px] font-mono-tech uppercase px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Lớp 10</span>
+            <h3 id="lab-title" class="text-base font-bold text-white mt-1.5"></h3>
+            <p id="lab-desc" class="text-xs text-slate-400 mt-1"></p>
           </div>
 
-          <div>
-            <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Góc ném $\alpha$:</span><strong id="val-angle" class="text-cyan-400 font-mono-tech">45°</strong></div>
-            <input id="sim-angle" type="range" min="5" max="85" step="1" value="45" oninput="updateProjLabels()" class="w-full accent-cyan-400" />
+          <!-- Dynamic Sliders & Buttons -->
+          <div id="lab-controls" class="space-y-3.5"></div>
+          <div id="lab-actions" class="flex flex-wrap gap-2 pt-1"></div>
+
+          <!-- Telemetry Readout -->
+          <div class="bg-slate-950/90 border border-cyan-500/25 p-3.5 rounded-xl space-y-1.5 font-mono-tech text-xs">
+            <div class="text-[10px] uppercase text-slate-500 tracking-wider mb-1">Số liệu đo thời gian thực</div>
+            <div id="lab-telemetry" class="space-y-1.5"></div>
           </div>
 
-          <div>
-            <label class="block text-sm text-slate-300 mb-1">Gia tốc trọng trường $g$:</label>
-            <select id="sim-gravity" onchange="updateProjLabels()" class="w-full bg-slate-950 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 text-sm">
-              <option value="9.81">Trái Đất (g = 9.81 m/s²)</option>
-              <option value="1.62">Mặt Trăng (g = 1.62 m/s²)</option>
-              <option value="3.71">Sao Hỏa (g = 3.71 m/s²)</option>
-              <option value="24.79">Sao Mộc (g = 24.79 m/s²)</option>
-            </select>
-          </div>
-
-          <label class="flex items-center gap-2.5 text-sm cursor-pointer bg-slate-900/80 p-3 rounded-xl border border-slate-800 hover:border-cyan-500/40 transition">
-            <input id="sim-drag" type="checkbox" class="rounded accent-cyan-400 w-4 h-4" />
-            <span class="text-slate-300">Bật lực cản không khí (Quỹ đạo thực)</span>
-          </label>
-
-          <div class="flex gap-2 pt-1">
-            <button onclick="fireProjectile()" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white py-2.5 rounded-xl font-bold text-sm shadow-[0_0_15px_rgba(6,182,212,0.3)] transition">▶ Phóng vật</button>
-            <button onclick="resetProjectile()" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 py-2.5 rounded-xl font-semibold text-sm transition">Xóa vết</button>
-          </div>
-
-          <!-- Telemetry -->
-          <div class="bg-slate-950/90 border border-cyan-500/20 p-3.5 rounded-xl text-xs space-y-1.5 font-mono-tech">
-            <div class="text-[10px] uppercase text-slate-500 tracking-wider mb-1">Telemetry Real-time</div>
-            <div class="flex justify-between"><span class="text-slate-400">Thời gian bay (t):</span><span id="tele-t" class="text-cyan-400">0.00 s</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Tọa độ (x, y):</span><span id="tele-xy" class="text-cyan-400">(0.0, 0.0) m</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Độ cao cực đại H:</span><span id="tele-hmax" class="text-emerald-400">0.00 m</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Tầm bay xa L:</span><span id="tele-lmax" class="text-amber-400">0.00 m</span></div>
-          </div>
-
-          <div class="bg-amber-950/30 border border-amber-500/30 p-3 rounded-xl text-xs text-amber-200/90 leading-relaxed">
-            <strong>⚽ Thực tiễn:</strong> Không có cản không khí, tầm xa đạt cực đại ở $45^\circ$. Khi có lực cản không khí (thử tích chọn ở trên), góc tối ưu giảm xuống khoảng $38^\circ - 42^\circ$.
-          </div>
+          <!-- Formula & Application Card -->
+          <div id="lab-theory" class="bg-indigo-950/35 border border-indigo-500/30 p-3.5 rounded-xl text-xs text-indigo-100/90 space-y-1.5 leading-relaxed"></div>
         </div>
 
+        <!-- Right Oscilloscope Canvases -->
         <div class="lg:col-span-8 space-y-4">
           <div class="glass-panel p-3.5 rounded-2xl">
-            <div class="text-xs font-mono-tech text-cyan-300/80 mb-2 flex justify-between">
-              <span>[OSCILLOSCOPE 01] Quỹ đạo $(x - y)$ & Vectơ vận tốc $\vec{v}$</span>
-              <span>Lưới: 10 m / ô</span>
+            <div class="text-xs font-mono-tech text-cyan-300/85 mb-2 flex items-center justify-between">
+              <span id="lab-canvas-title">[LAB VIEW] Mô hình thí nghiệm</span>
+              <span id="lab-canvas-scale" class="text-slate-400"></span>
             </div>
-            <canvas id="canvas-proj" width="760" height="360" class="w-full bg-[#030712] rounded-xl border border-slate-800 shadow-inner"></canvas>
+            <canvas id="lab-canvas-main" width="760" height="360" class="w-full bg-[#030712] rounded-xl border border-slate-800 shadow-inner"></canvas>
           </div>
-          <div class="glass-panel p-3.5 rounded-2xl">
-            <div class="text-xs font-mono-tech text-slate-300 mb-2 flex items-center gap-4">
-              <span>[OSCILLOSCOPE 02] Biểu đồ vận tốc:</span>
-              <span class="text-cyan-400">━━ $v_x(t)$</span>
-              <span class="text-rose-400">━━ $v_y(t)$</span>
+
+          <div id="lab-graph-wrap" class="glass-panel p-3.5 rounded-2xl">
+            <div class="text-xs font-mono-tech text-slate-300 mb-2 flex items-center justify-between">
+              <span id="lab-graph-title">[OSCILLOSCOPE] Đồ thị liên kết</span>
             </div>
-            <canvas id="canvas-proj-graph" width="760" height="160" class="w-full bg-[#030712] rounded-xl border border-slate-800"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- SIM 2: SIMPLE HARMONIC MOTION (SPRING-MASS) -->
-      <div id="sim-shm-panel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-4 glass-panel p-5 rounded-2xl space-y-4">
-          <h3 class="font-bold text-cyan-300 border-b border-slate-800 pb-2 text-sm uppercase tracking-wider">🎛️ Con lắc Lò xo nằm ngang</h3>
-
-          <div>
-            <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Độ cứng $k$:</span><strong id="val-k" class="text-cyan-400 font-mono-tech">40 N/m</strong></div>
-            <input id="sim-k" type="range" min="10" max="100" step="5" value="40" oninput="updateShmParams()" class="w-full accent-cyan-400" />
-          </div>
-
-          <div>
-            <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Khối lượng $m$:</span><strong id="val-m" class="text-cyan-400 font-mono-tech">1.0 kg</strong></div>
-            <input id="sim-m" type="range" min="0.2" max="3.0" step="0.2" value="1.0" oninput="updateShmParams()" class="w-full accent-cyan-400" />
-          </div>
-
-          <div>
-            <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Biên độ ban đầu $A$:</span><strong id="val-a" class="text-cyan-400 font-mono-tech">10 cm</strong></div>
-            <input id="sim-a" type="range" min="3" max="15" step="1" value="10" oninput="resetShm()" class="w-full accent-cyan-400" />
-          </div>
-
-          <div>
-            <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Ma sát tắt dần $b$:</span><strong id="val-b" class="text-rose-400 font-mono-tech">0.00</strong></div>
-            <input id="sim-b" type="range" min="0" max="0.8" step="0.05" value="0" oninput="updateShmParams()" class="w-full accent-rose-400" />
-          </div>
-
-          <div class="flex gap-2">
-            <button onclick="toggleShm()" id="btn-shm-toggle" class="flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-2.5 rounded-xl font-bold text-sm">⏸ Tạm dừng</button>
-            <button onclick="resetShm()" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 py-2.5 rounded-xl font-semibold text-sm">Đặt lại</button>
-          </div>
-
-          <div class="bg-slate-950/90 border border-cyan-500/20 p-3.5 rounded-xl text-xs space-y-1.5 font-mono-tech">
-            <div class="flex justify-between"><span class="text-slate-400">Tần số góc $\omega_0$:</span><span id="shm-omega" class="text-cyan-400">6.32 rad/s</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Chu kì $T$:</span><span id="shm-period" class="text-cyan-400">0.99 s</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Li độ $x$:</span><span id="shm-x" class="text-emerald-400">10.0 cm</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Cơ năng $W$:</span><span id="shm-e" class="text-amber-400">0.200 J</span></div>
-          </div>
-
-          <div class="bg-indigo-950/40 border border-indigo-500/30 p-3 rounded-xl text-xs text-indigo-200/90 leading-relaxed">
-            <strong>🚗 Giảm xóc ô tô:</strong> Tăng hệ số tắt dần $b$ để quan sát cách năng lượng cơ học chuyển hóa thành nhiệt và biên độ tắt nhanh.
-          </div>
-        </div>
-
-        <div class="lg:col-span-8 space-y-4">
-          <div class="glass-panel p-3.5 rounded-2xl">
-            <div class="text-xs font-mono-tech text-cyan-300/80 mb-2">[LAB VIEW] Dao động cơ & Cột bảo toàn Năng lượng ($W = W_đ + W_t$)</div>
-            <canvas id="canvas-shm" width="760" height="230" class="w-full bg-[#030712] rounded-xl border border-slate-800"></canvas>
-          </div>
-          <div class="glass-panel p-3.5 rounded-2xl">
-            <div class="text-xs font-mono-tech text-cyan-300/80 mb-2">[OSCILLOSCOPE] Đồ thị Li độ $x(t)$ theo thời gian thực</div>
-            <canvas id="canvas-shm-graph" width="760" height="200" class="w-full bg-[#030712] rounded-xl border border-slate-800"></canvas>
+            <canvas id="lab-canvas-graph" width="760" height="175" class="w-full bg-[#030712] rounded-xl border border-slate-800"></canvas>
           </div>
         </div>
       </div>
@@ -351,7 +239,6 @@
 
     <!-- ==================== TAB 4: CÔNG CỤ TÍNH TOÁN & ĐỔI ĐƠN VỊ ==================== -->
     <section id="tab-calc" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Formula Solver -->
       <div class="lg:col-span-7 glass-panel p-6 rounded-2xl space-y-5">
         <div>
           <h2 class="text-lg font-bold text-slate-100">🧮 Bộ giải nhanh theo Công thức (Kèm biến đổi đại số)</h2>
@@ -370,23 +257,16 @@
         </div>
 
         <div id="calc-formula-preview" class="p-4 bg-slate-950/90 border border-cyan-500/30 rounded-xl text-center shadow-inner"></div>
-
         <div id="calc-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-
-        <button onclick="solveFormula()" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white py-3 rounded-xl font-bold text-sm shadow-[0_0_18px_rgba(6,182,212,0.3)] transition">
-          ⚡ Tính toán & Xuất các bước biến đổi
-        </button>
-
+        <button onclick="solveFormula()" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white py-3 rounded-xl font-bold text-sm shadow-[0_0_18px_rgba(6,182,212,0.3)] transition">⚡ Tính toán & Xuất các bước biến đổi</button>
         <div id="calc-result" class="hidden p-4 rounded-xl bg-slate-950 border border-emerald-500/40 text-slate-100 space-y-2 text-sm"></div>
       </div>
 
-      <!-- Unit Converter -->
       <div class="lg:col-span-5 glass-panel p-6 rounded-2xl space-y-5">
         <div>
           <h2 class="text-lg font-bold text-slate-100">⚖️ Bộ chuyển đổi Thứ nguyên SI</h2>
           <p class="text-xs text-slate-400 mt-1">Tránh mất điểm oan do sai lệch đơn vị đo lường.</p>
         </div>
-
         <div>
           <label class="block text-sm font-semibold text-slate-300 mb-1.5">Nhóm đại lượng:</label>
           <select id="unit-category" onchange="renderUnitOptions()" class="w-full bg-slate-950 border border-slate-700 text-slate-100 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-cyan-400">
@@ -396,7 +276,6 @@
             <option value="temp">Nhiệt độ (°C, K)</option>
           </select>
         </div>
-
         <div class="space-y-3">
           <div>
             <label class="text-xs text-slate-400">Giá trị nguồn:</label>
@@ -405,9 +284,7 @@
               <select id="unit-from" onchange="convertUnit()" class="w-28 bg-slate-900 border border-slate-700 text-cyan-300 rounded-xl px-2 py-2.5 text-sm font-semibold"></select>
             </div>
           </div>
-
           <div class="text-center text-cyan-400 text-xs font-mono-tech">⬇ QUY ĐỔI SANG ⬇</div>
-
           <div>
             <label class="text-xs text-slate-400">Kết quả quy đổi:</label>
             <div class="flex gap-2 mt-1">
@@ -416,7 +293,6 @@
             </div>
           </div>
         </div>
-
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
           <p class="font-bold text-cyan-300">⚡ Ghi nhớ nhanh chuẩn VTN LAB:</p>
           <p>• $\text{km/h} \to \text{m/s}$: chia cho $3{,}6$ (VD: $54\text{ km/h} = 15\text{ m/s}$).</p>
@@ -429,7 +305,6 @@
 
     <!-- ==================== TAB 5: BẪY THƯỜNG GẶP & CỘNG ĐỒNG HỎI ĐÁP ==================== -->
     <section id="tab-community" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Common Traps -->
       <div class="lg:col-span-5 space-y-4">
         <div class="glass-panel p-5 rounded-2xl">
           <h2 class="text-lg font-bold text-rose-400 mb-1">⚠️ Kho "Cái bẫy" Kinh điển</h2>
@@ -438,14 +313,12 @@
         </div>
       </div>
 
-      <!-- Q&A Community -->
       <div class="lg:col-span-7 space-y-4">
         <div class="glass-panel p-5 rounded-2xl space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold text-slate-100">💬 Diễn đàn VTN LAB • Hỏi đáp Bài tập</h2>
             <span class="text-xs font-mono-tech text-cyan-300 bg-cyan-950/60 border border-cyan-500/30 px-2.5 py-1 rounded-full">Hỗ trợ LaTeX $...$</span>
           </div>
-
           <form onsubmit="addPost(event)" class="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <input id="qa-author" type="text" required placeholder="Tên của bạn..." class="bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 text-sm focus:border-cyan-400 outline-none" />
@@ -456,10 +329,9 @@
               </select>
               <input id="qa-title" type="text" required placeholder="Tiêu đề ngắn gọn..." class="bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 text-sm focus:border-cyan-400 outline-none" />
             </div>
-            <textarea id="qa-body" rows="2" required placeholder="Nhập đề bài hoặc thắc mắc (gõ công thức như $F = ma$ hoặc $v^2 - v_0^2 = 2as$)..." class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 text-sm focus:border-cyan-400 outline-none"></textarea>
+            <textarea id="qa-body" rows="2" required placeholder="Nhập đề bài hoặc thắc mắc (gõ công thức như $F = ma$)..." class="w-full bg-slate-900 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 text-sm focus:border-cyan-400 outline-none"></textarea>
             <button type="submit" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-5 py-2 rounded-xl text-sm font-bold shadow transition">Đăng thảo luận</button>
           </form>
-
           <div id="qa-list" class="space-y-4"></div>
         </div>
       </div>
@@ -468,7 +340,7 @@
   </main>
 
   <footer class="border-t border-slate-800/80 bg-slate-950/70 py-4 text-center text-xs text-slate-500 mt-10">
-    <span class="text-cyan-400 font-bold">VTN LAB</span> • Hệ sinh thái Vật Lý Số 10–12 • Động cơ mô phỏng RK4 & Chuẩn thi GDPT 2018.
+    <span class="text-cyan-400 font-bold">VTN LAB</span> • Hệ sinh thái Vật Lý Số 10–12 • 16 Mô hình Thí nghiệm Ảo Lớp 10–11 & Chuẩn GDPT 2018.
   </footer>
 
   <!-- ==================== JAVASCRIPT ENGINE ==================== -->
@@ -505,7 +377,9 @@
     }
 
     // ---------- TAB NAVIGATION ----------
+    let activeTab = 'knowledge';
     function switchTab(tabId) {
+      activeTab = tabId;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('tab-' + tabId).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => {
@@ -517,10 +391,12 @@
           b.classList.add('text-slate-300', 'hover:bg-slate-800/80');
         }
       });
-      if (tabId === 'sim') {
-        drawProjectileScene();
-        drawShmScene();
-      }
+      if (tabId === 'sim') startLabLoop();
+    }
+
+    function openSimFromTopic(simId) {
+      switchTab('sim');
+      selectLabSim(simId);
     }
 
     // ==================== MODULE 1 DATA: KNOWLEDGE & MINDMAP ====================
@@ -528,37 +404,39 @@
       10: [
         {
           id: 'g10-kinematics',
-          title: 'Động học & Chuyển động Ném',
+          title: 'Động học, Rơi tự do & Ném',
           badge: 'Cơ học',
+          simId: 'g10_freefall',
           linksTo: 'Liên kết sang: Định luật II Newton ($F=ma$) và Công của trọng lực',
-          summary: 'Nghiên cứu chuyển động không xét đến nguyên nhân. Trọng tâm GDPT 2018 là đọc đồ thị $(x-t)$, $(v-t)$ và phân tích chuyển động ném theo 2 trục độc lập $Ox$ (thẳng đều) và $Oy$ (biến đổi đều).',
+          summary: 'Nghiên cứu chuyển động không xét đến nguyên nhân. Trọng tâm GDPT 2018 là đọc đồ thị $(x-t)$, $(v-t)$, đo gia tốc rơi tự do $g = 2s/t^2$ và phân tích chuyển động ném theo 2 trục độc lập $Ox, Oy$.',
           formulas: [
-            { name: 'Vận tốc tức thời (Biến đổi đều)', tex: 'v = v_0 + a \\cdot t', cond: 'Gia tốc $\\vec{a} = \\text{const}$, chuyển động thẳng.', unit: '$v, v_0$ (m/s), $a$ (m/s²), $t$ (s)' },
-            { name: 'Công thức độc lập thời gian', tex: 'v^2 - v_0^2 = 2 \\cdot a \\cdot s', cond: 'Chuyển động thẳng biến đổi đều; $s$ là độ dịch chuyển trên đường thẳng không đổi chiều.', unit: '$s$ (m)' },
+            { name: 'Sự rơi tự do', tex: 's = \\frac{1}{2}gt^2, \\quad v = gt = \\sqrt{2gs}', cond: 'Bỏ qua sức cản không khí, thả nhẹ ($v_0=0$).', unit: '$g$ (m/s²), $s$ (m), $t$ (s)' },
+            { name: 'Công thức độc lập thời gian', tex: 'v^2 - v_0^2 = 2 \\cdot a \\cdot s', cond: 'Chuyển động thẳng biến đổi đều; $s$ là độ dịch chuyển khi không đổi chiều.', unit: '$v, v_0$ (m/s), $s$ (m)' },
             { name: 'Tầm bay xa (Ném xiên từ mặt đất)', tex: 'L = \\frac{v_0^2 \\sin(2\\alpha)}{g}', cond: 'Bỏ qua sức cản không khí, điểm ném và điểm chạm đất cùng độ cao.', unit: '$L$ (m), $\\alpha$ (độ hoặc rad)' }
           ]
         },
         {
           id: 'g10-newton',
-          title: '3 Định luật Newton & Lực',
+          title: '3 Định luật Newton, Ma sát & Moment',
           badge: 'Động lực học',
+          simId: 'g10_incline',
           linksTo: 'Liên kết sang: Xung lượng lực ($\\vec{F}\\Delta t = \\Delta\\vec{p}$)',
-          summary: 'Lực là nguyên nhân làm biến đổi vận tốc (gây ra gia tốc), không phải nguyên nhân duy trì chuyển động. Luôn chọn hệ quy chiếu quán tính và vẽ đủ các vectơ lực trước khi chiếu.',
+          summary: 'Lực là nguyên nhân gây gia tốc. Khi vật có trục quay cố định, tác dụng làm quay được đặc trưng bởi Moment lực $M = F \\cdot d$.',
           formulas: [
             { name: 'Định luật II Newton', tex: '\\vec{a} = \\frac{\\vec{F}_{hl}}{m} \\Rightarrow \\vec{F}_{hl} = m\\vec{a}', cond: 'Hệ quy chiếu quán tính, khối lượng $m$ không đổi.', unit: '$F$ (N), $m$ (kg), $a$ (m/s²)' },
-            { name: 'Lực ma sát trượt', tex: 'F_{mst} = \\mu_t \\cdot N', cond: 'Vật trượt trên bề mặt tiếp xúc; chú ý áp lực $N$ không phải lúc nào cũng bằng $mg$.', unit: '$\\mu_t$ (không thứ nguyên), $N$ (N)' }
+            { name: 'Lực ma sát trượt & Quy tắc Moment', tex: 'F_{mst} = \\mu_t N, \\quad M = F \\cdot d', cond: '$d$ là cánh tay đòn (khoảng cách từ trục quay đến giá của lực).', unit: '$M$ (N·m)' }
           ]
         },
         {
           id: 'g10-energy',
-          title: 'Năng lượng, Công & Động lượng',
-          badge: 'Bảo toàn',
+          title: 'Động lượng, Tròn đều & Biến dạng',
+          badge: 'Bảo toàn & Tròn',
+          simId: 'g10_collision',
           linksTo: 'Nền tảng cho: Động năng phân tử (Lớp 12) & Dao động (Lớp 11)',
-          summary: 'Các định luật bảo toàn là công cụ giải cực nhanh khi bài toán không yêu cầu tìm gia tốc hay thời gian.',
+          summary: 'Hệ cô lập bảo toàn tổng vectơ động lượng. Vật chuyển động tròn đều luôn chịu lực hướng tâm $F_{ht} = m\\omega^2 R$.',
           formulas: [
-            { name: 'Công cơ học (Lực không đổi)', tex: 'A = F \\cdot s \\cdot \\cos\\alpha', cond: 'Lực $\\vec{F}$ không đổi, $\\alpha$ là góc hợp bởi $\\vec{F}$ và hướng dịch chuyển.', unit: '$A$ (J = N·m)' },
-            { name: 'Định lí Động năng', tex: 'W_{\\text{đ}2} - W_{\\text{đ}1} = \\frac{1}{2}mv_2^2 - \\frac{1}{2}mv_1^2 = A_{\\text{ngoại lực}}', cond: 'Áp dụng được cho cả trường hợp có lực ma sát (công cản âm).', unit: '$W_đ$ (J)' },
-            { name: 'Bảo toàn Động lượng', tex: '\\vec{p}_{\\text{trước}} = \\vec{p}_{\\text{sau}} \\quad (\\vec{p} = m\\vec{v})', cond: 'Hệ cô lập hoặc ngoại lực rất nhỏ so với nội lực (va chạm, đạn nổ).', unit: '$p$ (kg·m/s)' }
+            { name: 'Bảo toàn Động lượng', tex: '\\vec{p}_{\\text{trước}} = \\vec{p}_{\\text{sau}} \\quad (\\vec{p} = m\\vec{v})', cond: 'Hệ cô lập hoặc ngoại lực rất nhỏ so với nội lực.', unit: '$p$ (kg·m/s)' },
+            { name: 'Lực hướng tâm & Định luật Hooke', tex: 'F_{ht} = m\\frac{v^2}{R} = m\\omega^2 R, \\quad F_{\\text{đh}} = k|\\Delta l|', cond: 'Biến dạng trong giới hạn đàn hồi của lò xo.', unit: '$k$ (N/m), $\\Delta l$ (m)' }
           ]
         }
       ],
@@ -567,34 +445,36 @@
           id: 'g11-shm',
           title: 'Dao động điều hòa',
           badge: 'Dao động',
-          linksTo: 'Liên kết sang: Sóng cơ học & Dòng điện xoay chiều',
+          simId: 'g11_shm',
+          linksTo: 'Liên kết sang: Sóng cơ học & Đường tròn lượng giác',
           summary: 'Dao động điều hòa là hình chiếu của chuyển động tròn đều xuống một đường kính. Vận tốc sớm pha $\\pi/2$ so với li độ; gia tốc ngược pha với li độ ($a = -\\omega^2 x$).',
           formulas: [
             { name: 'Phương trình li độ', tex: 'x = A\\cos(\\omega t + \\varphi)', cond: '$A > 0$, $\\omega > 0$ không đổi theo thời gian.', unit: '$x, A$ (m hoặc cm), $\\omega$ (rad/s)' },
-            { name: 'Hệ thức độc lập thời gian', tex: 'A^2 = x^2 + \\frac{v^2}{\\omega^2}', cond: 'Dao động điều hòa không tắt dần.', unit: 'Đồng nhất đơn vị giữa $x, A$ và $v/\\omega$' },
-            { name: 'Cơ năng con lắc lò xo', tex: 'W = \\frac{1}{2}kA^2 = \\frac{1}{2}m\\omega^2 A^2', cond: 'Bỏ qua ma sát và lực cản.', unit: '$W$ (J) — BẮT BUỘC đổi $A$ ra mét (m)!' }
+            { name: 'Cơ năng con lắc lò xo', tex: 'W = \\frac{1}{2}kA^2 = \\frac{1}{2}m\\omega^2 A^2', cond: 'Bỏ qua ma sát và lực cản.', unit: '$W$ (J) — Đổi $A$ ra mét (m)!' }
           ]
         },
         {
           id: 'g11-wave',
-          title: 'Sóng cơ & Giao thoa',
+          title: 'Sóng cơ, Giao thoa & Sóng dừng',
           badge: 'Sóng',
-          linksTo: 'Mở rộng sang: Giao thoa ánh sáng Y-âng (Khe hẹp)',
-          summary: 'Quá trình truyền sóng là quá trình truyền pha dao động và truyền năng lượng, KHÔNG truyền các phần tử vật chất theo phương truyền sóng.',
+          simId: 'g11_interference',
+          linksTo: 'Mở rộng sang: Sóng điện từ & Giao thoa ánh sáng',
+          summary: 'Sóng truyền pha dao động và năng lượng, không truyền phần tử vật chất. Hai nguồn kết hợp giao thoa tạo vân cực đại và cực tiểu ổn định.',
           formulas: [
-            { name: 'Bước sóng', tex: '\\lambda = v \\cdot T = \\frac{v}{f}', cond: 'Môi trường đồng tính, đẳng hướng.', unit: '$\\lambda$ (m), $v$ (m/s), $f$ (Hz)' },
-            { name: 'Khoảng vân giao thoa ánh sáng', tex: 'i = \\frac{\\lambda D}{a}', cond: '$a \\ll D$, ánh sáng đơn sắc kết hợp.', unit: '$\\lambda$ ($\\mu$m), $D$ (m), $a$ (mm) $\\Rightarrow i$ (mm)' }
+            { name: 'Bước sóng & Giao thoa', tex: '\\lambda = vT = \\frac{v}{f}, \\quad d_2 - d_1 = k\\lambda \\text{ (cực đại cùng pha)}', cond: 'Hai nguồn kết hợp cùng tần số, hiệu số pha không đổi.', unit: '$\\lambda$ (m), $f$ (Hz)' },
+            { name: 'Sóng dừng (2 đầu cố định)', tex: 'L = k\\frac{\\lambda}{2} \\quad (k \\in \\mathbb{N}^*)', cond: 'Số bụng sóng = $k$, số nút sóng = $k+1$.', unit: '$L$ (m)' }
           ]
         },
         {
           id: 'g11-elec',
-          title: 'Điện trường & Mạch điện',
+          title: 'Điện trường, Tụ điện & Mạch điện',
           badge: 'Điện học',
+          simId: 'g11_circuit',
           linksTo: 'Nền tảng cho: Từ trường & Cảm ứng điện từ (Lớp 12)',
-          summary: 'Phân biệt rõ điện trường tĩnh (lực Coulomb, điện thế) và dòng điện không đổi (nguồn điện có suất điện động $\\mathscr{E}$, điện trở trong $r$).',
+          summary: 'Điện tích điểm gây ra điện trường $\\vec{E}$. Tụ điện tích trữ năng lượng điện trường. Nguồn điện có suất điện động $\\mathscr{E}$ và điện trở trong $r$.',
           formulas: [
-            { name: 'Định luật Coulomb', tex: 'F = k\\frac{|q_1 q_2|}{\\varepsilon r^2}', cond: 'Hai điện tích điểm đặt trong điện môi đồng tính, kích thước rất nhỏ so với $r$.', unit: '$k = 9\\cdot 10^9$ N·m²/C², $r$ (m)' },
-            { name: 'Định luật Ôm toàn mạch', tex: 'I = \\frac{\\mathscr{E}}{R_N + r}', cond: 'Mạch kín gồm nguồn và điện trở ngoài $R_N$.', unit: '$\\mathscr{E}$ (V), $r, R_N$ ($\\Omega$)' }
+            { name: 'Định luật Coulomb & Điện dung tụ phẳng', tex: 'F = k\\frac{|q_1 q_2|}{\\varepsilon r^2}, \\quad C = \\frac{\\varepsilon S}{4\\pi k d}', cond: 'Điện môi đồng tính.', unit: '$C$ (F), $F$ (N), $r, d$ (m)' },
+            { name: 'Định luật Ôm toàn mạch', tex: 'I = \\frac{\\mathscr{E}}{R_N + r}, \\quad U = \\mathscr{E} - I\\cdot r', cond: 'Mạch kín gồm nguồn và điện trở ngoài $R_N$.', unit: '$\\mathscr{E}, U$ (V), $r, R_N$ ($\\Omega$)' }
           ]
         }
       ],
@@ -603,34 +483,36 @@
           id: 'g12-thermal',
           title: 'Vật lí nhiệt & Khí lí tưởng',
           badge: 'Nhiệt học (Mới)',
+          simId: 'g10_fluid',
           linksTo: 'Trọng tâm GDPT 2018 Lớp 12',
           summary: 'Nhấn mạnh mô hình động học phân tử, nội năng, nhiệt dung riêng, nhiệt nóng chảy/hóa hơi và phương trình trạng thái khí lí tưởng.',
           formulas: [
-            { name: 'Định luật I Nhiệt động lực học', tex: '\\Delta U = A + Q', cond: 'Quy ước dấu SGK mới: $Q > 0$ nhận nhiệt, $Q < 0$ truyền nhiệt; $A > 0$ nhận công, $A < 0$ thực hiện công.', unit: 'J (Joule)' },
-            { name: 'Phương trình trạng thái Clapeyron', tex: 'p \\cdot V = n \\cdot R \\cdot T', cond: 'Khí lí tưởng; $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.', unit: 'Với $R = 8{,}31$ J/(mol·K) thì $p$ (Pa), $V$ (m³)' },
-            { name: 'Động năng tịnh tiến TB phân tử', tex: '\\overline{E}_d = \\frac{3}{2} k_B T', cond: 'Khí lí tưởng; chỉ phụ thuộc nhiệt độ tuyệt đối $T$.', unit: '$k_B = 1{,}38\\cdot 10^{-23}$ J/K' }
+            { name: 'Định luật I Nhiệt động lực học', tex: '\\Delta U = A + Q', cond: 'Quy ước dấu SGK mới: $Q > 0$ nhận nhiệt; $A > 0$ nhận công.', unit: 'J (Joule)' },
+            { name: 'Phương trình Clapeyron', tex: 'p \\cdot V = n \\cdot R \\cdot T', cond: 'Khí lí tưởng; $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.', unit: 'Với $R = 8{,}31$ thì $p$ (Pa), $V$ (m³)' }
           ]
         },
         {
           id: 'g12-mag',
           title: 'Từ trường & Cảm ứng điện từ',
           badge: 'Từ học',
+          simId: 'g11_circuit',
           linksTo: 'Liên kết với: Máy phát điện & Dòng xoay chiều',
-          summary: 'Dòng điện cảm ứng xuất hiện khi từ thông qua mạch kín biến thiên. Chiều dòng cảm ứng tuân theo định luật Lenz (chống lại nguyên nhân sinh ra nó).',
+          summary: 'Dòng điện cảm ứng xuất hiện khi từ thông qua mạch kín biến thiên, tuân theo định luật Lenz.',
           formulas: [
-            { name: 'Lực từ lên dây dẫn mang dòng điện', tex: 'F = B \\cdot I \\cdot L \\cdot \\sin\\theta', cond: 'Đoạn dây thẳng trong từ trường đều; $\\theta = (\\vec{I}, \\vec{B})$.', unit: '$B$ (T), $I$ (A), $L$ (m)' },
-            { name: 'Suất điện động cảm ứng (Faraday)', tex: 'e_c = -N\\frac{\\Delta\\Phi}{\\Delta t}, \\quad \\Phi = BS\\cos\\alpha', cond: '$\\alpha$ là góc giữa $\\vec{B}$ và VECTƠ PHÁP TUYẾN $\\vec{n}$ của mặt phẳng khung dây.', unit: '$\\Phi$ (Wb), $e_c$ (V)' }
+            { name: 'Lực từ lên đoạn dây dẫn', tex: 'F = B \\cdot I \\cdot L \\cdot \\sin\\theta', cond: '$\\theta = (\\vec{I}, \\vec{B})$.', unit: '$B$ (T), $I$ (A), $L$ (m)' },
+            { name: 'Suất điện động cảm ứng', tex: 'e_c = -N\\frac{\\Delta\\Phi}{\\Delta t}, \\quad \\Phi = BS\\cos\\alpha', cond: '$\\alpha$ là góc giữa $\\vec{B}$ và PHÁP TUYẾN $\\vec{n}$ của khung dây.', unit: '$\\Phi$ (Wb), $e_c$ (V)' }
           ]
         },
         {
           id: 'g12-nuclear',
           title: 'Vật lí hạt nhân',
           badge: 'Hạt nhân',
+          simId: 'g11_shm',
           linksTo: 'Ứng dụng: Y học hạt nhân & Điện hạt nhân',
-          summary: 'Phản ứng hạt nhân bảo toàn 4 đại lượng: Số khối $A$, Điện tích $Z$, Động lượng $\\vec{p}$ và Năng lượng toàn phần. Không bảo toàn khối lượng nghỉ!',
+          summary: 'Phản ứng hạt nhân bảo toàn $A$, $Z$, $\\vec{p}$ và năng lượng toàn phần.',
           formulas: [
-            { name: 'Năng lượng liên kết', tex: 'W_{lk} = \\Delta m \\cdot c^2 = [Z m_p + (A-Z)m_n - m_X]c^2', cond: 'Dùng $1\\text{ amu} \\cdot c^2 = 931{,}5\\text{ MeV}$ để tính nhanh.', unit: 'MeV hoặc J' },
-            { name: 'Định luật phóng xạ', tex: 'N = N_0 \\cdot 2^{-t/T} = N_0 e^{-\\lambda t}', cond: 'Quá trình tự phát, không chịu tác động của nhiệt độ hay áp suất bên ngoài.', unit: '$T$ và $t$ cùng đơn vị thời gian' }
+            { name: 'Năng lượng liên kết', tex: 'W_{lk} = \\Delta m \\cdot c^2 = [Z m_p + (A-Z)m_n - m_X]c^2', cond: 'Dùng $1\\text{ amu}\\cdot c^2 = 931{,}5\\text{ MeV}$.', unit: 'MeV hoặc J' },
+            { name: 'Định luật phóng xạ', tex: 'N = N_0 \\cdot 2^{-t/T} = N_0 e^{-\\lambda t}', cond: 'Tự phát, không phụ thuộc điều kiện ngoài.', unit: '$T, t$ cùng đơn vị' }
           ]
         }
       ]
@@ -694,11 +576,14 @@
       const topic = KNOWLEDGE_DATA[currentGrade].find(t => t.id === currentTopicId);
       const container = document.getElementById('topic-detail-container');
       container.innerHTML = `
-        <div class="border-b border-slate-800 pb-4">
-          <span class="text-xs font-mono-tech font-bold text-cyan-400 uppercase tracking-wider">Lớp ${currentGrade} // ${topic.badge}</span>
-          <h3 class="text-xl font-bold text-white mt-1">${topic.title}</h3>
-          <p class="text-sm text-slate-300 mt-2 leading-relaxed">${topic.summary}</p>
+        <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono-tech font-bold text-cyan-400 uppercase tracking-wider">Lớp ${currentGrade} // ${topic.badge}</span>
+            <h3 class="text-xl font-bold text-white mt-1">${topic.title}</h3>
+          </div>
+          ${topic.simId ? `<button onclick="openSimFromTopic('${topic.simId}')" class="shrink-0 bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/40 px-3.5 py-2 rounded-xl text-xs font-bold transition">🔬 Mở Mô phỏng Lab tương ứng →</button>` : ''}
         </div>
+        <p class="text-sm text-slate-300 leading-relaxed">${topic.summary}</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${topic.formulas.map(f => `
             <div class="lab-card p-4 rounded-xl space-y-2.5">
@@ -729,29 +614,21 @@
       applyMathToContainer(tbody);
     }
 
-    // ==================== MODULE 2 DATA: QUIZ ENGINE ====================
+    // ==================== MODULE 2: QUIZ ENGINE ====================
     const QUIZ_DATA = [
       {
-        id: 'q1',
-        grade: 10,
-        level: 'Nhận biết',
-        type: 'mcq',
+        id: 'q1', grade: 10, level: 'Nhận biết', type: 'mcq',
         question: 'Một ô tô đang chạy với tốc độ $54\\text{ km/h}$ trên đường thẳng thì hãm phanh chuyển động chậm dần đều với độ lớn gia tốc $2{,}5\\text{ m/s}^2$. Quãng đường ô tô đi được từ lúc hãm phanh đến khi dừng hẳn là bao nhiêu?',
-        options: ['45 m', '583,2 m', '22,5 m', '90 m'],
-        correct: 0,
+        options: ['45 m', '583,2 m', '22,5 m', '90 m'], correct: 0,
         method: [
-          'Bước 1 (Đổi đơn vị SI): $v_0 = 54\\text{ km/h} = \\frac{54}{3{,}6} = 15\\text{ m/s}$. Dừng hẳn $\\Rightarrow v = 0$.',
-          'Bước 2 (Chọn chiều dương & Công thức): Chọn chiều dương là chiều chuyển động $\\Rightarrow a = -2{,}5\\text{ m/s}^2$. Áp dụng $v^2 - v_0^2 = 2as$.',
-          'Bước 3 (Tính toán): $s = \\frac{0^2 - 15^2}{2 \\cdot (-2{,}5)} = 45\\text{ m}$.',
-          '⚠️ Bẫy: Quên đổi $54\\text{ km/h}$ ra $\\text{m/s}$ sẽ bấm ra $583{,}2\\text{ m}$ (đáp án nhiễu B).'
+          'Bước 1 (Đổi đơn vị SI): $v_0 = 54\\text{ km/h} = 15\\text{ m/s}$. Dừng hẳn $\\Rightarrow v = 0$.',
+          'Bước 2 (Công thức): $v^2 - v_0^2 = 2as \\Rightarrow s = \\frac{0^2 - 15^2}{2 \\cdot (-2{,}5)} = 45\\text{ m}$.',
+          '⚠️ Bẫy: Quên đổi $\\text{km/h} \\to \\text{m/s}$ sẽ ra đáp án nhiễu $583{,}2\\text{ m}$.'
         ]
       },
       {
-        id: 'q2',
-        grade: 11,
-        level: 'Thông hiểu',
-        type: 'tf',
-        question: 'Một vật nhỏ dao động điều hòa với phương trình $x = 6\\cos\\left(4\\pi t - \\frac{\\pi}{3}\\right)\\text{ (cm)}$ ($t$ tính bằng giây). Xét tính Đúng/Sai của các mệnh đề sau:',
+        id: 'q2', grade: 11, level: 'Thông hiểu', type: 'tf',
+        question: 'Một vật nhỏ dao động điều hòa với phương trình $x = 6\\cos\\left(4\\pi t - \\frac{\\pi}{3}\\right)\\text{ (cm)}$ ($t$ tính bằng giây). Xét tính Đúng/Sai của các nhận định sau:',
         statements: [
           { text: 'a) Biên độ dao động là $6\\text{ cm}$ và chu kì dao động là $0{,}5\\text{ s}$.', answer: true },
           { text: 'b) Pha ban đầu của dao động là $\\frac{\\pi}{3}\\text{ rad}$.', answer: false },
@@ -759,842 +636,1531 @@
           { text: 'd) Tại thời điểm $t = 0$, vật đang chuyển động theo chiều âm.', answer: false }
         ],
         method: [
-          'a) Đúng: $A = 6\\text{ cm}$, $\\omega = 4\\pi\\text{ rad/s} \\Rightarrow T = \\frac{2\\pi}{4\\pi} = 0{,}5\\text{ s}$.',
-          'b) Sai: Pha ban đầu phải lấy cả dấu trừ: $\\varphi_0 = -\\frac{\\pi}{3}\\text{ rad}$.',
+          'a) Đúng: $A = 6\\text{ cm}$, $T = \\frac{2\\pi}{4\\pi} = 0{,}5\\text{ s}$.',
+          'b) Sai: Pha ban đầu là $-\\frac{\\pi}{3}\\text{ rad}$.',
           'c) Đúng: $v_{\\max} = \\omega A = 4\\pi \\cdot 6 = 24\\pi\\text{ cm/s}$.',
-          'd) Sai: Tại $t = 0$, $\\varphi_0 = -\\frac{\\pi}{3} < 0 \\Rightarrow v_0 = -\\omega A \\sin(-\\frac{\\pi}{3}) > 0$, vật đi theo chiều DƯƠNG.'
+          'd) Sai: $\\varphi_0 = -\\frac{\\pi}{3} < 0 \\Rightarrow v_0 > 0$, vật đi theo chiều dương.'
         ]
       },
       {
-        id: 'q3',
-        grade: 12,
-        level: 'Vận dụng',
-        type: 'short',
+        id: 'q3', grade: 12, level: 'Vận dụng', type: 'short',
         question: 'Một lượng khí lí tưởng xác định ở nhiệt độ $27^\\circ\\text{C}$ có áp suất $2\\text{ atm}$ và thể tích $6\\text{ lít}$. Nếu nung nóng đẳng áp để thể tích khí tăng lên thành $8\\text{ lít}$ thì nhiệt độ của khối khí lúc này bằng bao nhiêu độ C ($^\\circ\\text{C}$)?',
-        correctValue: 127,
-        tolerance: 0.1,
-        unit: '°C',
+        correctValue: 127, tolerance: 0.1, unit: '°C',
         method: [
-          'Bước 1 (Đổi sang Kelvin): $T_1 = 27 + 273 = 300\\text{ K}$.',
-          'Bước 2 (Định luật Charles): $\\frac{V_1}{T_1} = \\frac{V_2}{T_2} \\Rightarrow T_2 = 300 \\cdot \\frac{8}{6} = 400\\text{ K}$.',
-          'Bước 3 (Đổi về $^\\circ\\text{C}$): $t_2 = 400 - 273 = 127^\\circ\\text{C}$.'
+          'Bước 1: $T_1 = 27 + 273 = 300\\text{ K}$.',
+          'Bước 2 (Charles): $\\frac{V_1}{T_1} = \\frac{V_2}{T_2} \\Rightarrow T_2 = 300 \\cdot \\frac{8}{6} = 400\\text{ K} \\Rightarrow t_2 = 127^\\circ\\text{C}$.'
         ]
       },
       {
-        id: 'q4',
-        grade: 12,
-        level: 'Vận dụng cao',
-        type: 'mcq',
-        question: 'Một khung dây phẳng gồm $N = 100$ vòng, diện tích mỗi vòng $S = 200\\text{ cm}^2$, đặt trong từ trường đều có $B = 0{,}4\\text{ T}$. Mặt phẳng khung dây hợp với vectơ $\\vec{B}$ một góc $30^\\circ$. Trong $\\Delta t = 0{,}05\\text{ s}$, cảm ứng từ giảm đều về $0$. Độ lớn suất điện động cảm ứng xuất hiện trong khung dây là:',
-        options: ['8 V', '13,86 V', '16 V', '4 V'],
-        correct: 0,
+        id: 'q4', grade: 12, level: 'Vận dụng cao', type: 'mcq',
+        question: 'Khung dây phẳng $N = 100$ vòng, $S = 200\\text{ cm}^2$, đặt trong từ trường đều $B = 0{,}4\\text{ T}$. Mặt phẳng khung hợp với $\\vec{B}$ góc $30^\\circ$. Trong $\\Delta t = 0{,}05\\text{ s}$, $B$ giảm đều về $0$. Độ lớn suất điện động cảm ứng là:',
+        options: ['8 V', '13,86 V', '16 V', '4 V'], correct: 0,
         method: [
-          'Bước 1 (Bẫy góc $\\alpha$): Góc giữa $\\vec{B}$ và MẶT PHẲNG khung là $30^\\circ \\Rightarrow$ Góc với PHÁP TUYẾN $\\vec{n}$ là $\\alpha = 90^\\circ - 30^\\circ = 60^\\circ$.',
-          'Bước 2 (Từ thông ban đầu): $S = 0{,}02\\text{ m}^2 \\Rightarrow \\Phi_1 = NBS\\cos 60^\\circ = 100 \\cdot 0{,}4 \\cdot 0{,}02 \\cdot 0{,}5 = 0{,}4\\text{ Wb}$.',
-          'Bước 3 (Faraday): $|e_c| = \\frac{|0 - 0{,}4|}{0{,}05} = 8\\text{ V}$.'
+          'Bước 1 (Bẫy góc): $\\alpha = 90^\\circ - 30^\\circ = 60^\\circ$.',
+          'Bước 2: $\\Phi_1 = 100 \\cdot 0{,}4 \\cdot 0{,}02 \\cdot \\cos 60^\\circ = 0{,}4\\text{ Wb}$.',
+          'Bước 3: $|e_c| = \\frac{0{,}4}{0{,}05} = 8\\text{ V}$.'
         ]
       }
     ];
-
     let userAnswers = {};
 
     function renderQuizList() {
       const level = document.getElementById('quiz-level-filter').value;
       const list = QUIZ_DATA.filter(q => level === 'all' || q.level === level);
       const container = document.getElementById('quiz-list');
-
       container.innerHTML = list.map((q, idx) => {
-        const typeLabel = q.type === 'mcq' ? 'Phần I: Trắc nghiệm 4 lựa chọn' : (q.type === 'tf' ? 'Phần II: Đúng / Sai (4 ý)' : 'Phần III: Trả lời ngắn');
-        const levelColor = {
-          'Nhận biết': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-          'Thông hiểu': 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
-          'Vận dụng': 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-          'Vận dụng cao': 'bg-rose-500/20 text-rose-300 border-rose-500/30'
-        }[q.level];
-
+        const typeLabel = q.type === 'mcq' ? 'Phần I: 4 lựa chọn' : (q.type === 'tf' ? 'Phần II: Đúng / Sai' : 'Phần III: Trả lời ngắn');
+        const levelColor = { 'Nhận biết': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30', 'Thông hiểu': 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30', 'Vận dụng': 'bg-amber-500/20 text-amber-300 border-amber-500/30', 'Vận dụng cao': 'bg-rose-500/20 text-rose-300 border-rose-500/30' }[q.level];
         let inputHTML = '';
         if (q.type === 'mcq') {
-          inputHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5">
-            ${q.options.map((opt, oi) => `
-              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-cyan-500/50 hover:bg-slate-900 cursor-pointer text-sm transition">
-                <input type="radio" name="ans-${q.id}" value="${oi}" onchange="userAnswers['${q.id}']=${oi}" class="accent-cyan-400" />
-                <span class="text-slate-200"><strong class="text-cyan-300">${String.fromCharCode(65+oi)}.</strong> ${opt}</span>
-              </label>
-            `).join('')}
-          </div>`;
+          inputHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5">${q.options.map((opt, oi) => `<label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-cyan-500/50 cursor-pointer text-sm"><input type="radio" name="ans-${q.id}" value="${oi}" onchange="userAnswers['${q.id}']=${oi}" class="accent-cyan-400" /><span class="text-slate-200"><strong class="text-cyan-300">${String.fromCharCode(65+oi)}.</strong> ${opt}</span></label>`).join('')}</div>`;
         } else if (q.type === 'tf') {
-          inputHTML = `<div class="space-y-2 mt-3.5">
-            ${q.statements.map((st, si) => `
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-800 bg-slate-950/60 text-sm">
-                <span class="text-slate-200">${st.text}</span>
-                <div class="flex gap-4 shrink-0 font-medium text-slate-300">
-                  <label class="flex items-center gap-1.5 cursor-pointer hover:text-emerald-300"><input type="radio" class="accent-emerald-400" name="ans-${q.id}-${si}" onchange="setTfAns('${q.id}',${si},true)"> Đúng</label>
-                  <label class="flex items-center gap-1.5 cursor-pointer hover:text-rose-300"><input type="radio" class="accent-rose-400" name="ans-${q.id}-${si}" onchange="setTfAns('${q.id}',${si},false)"> Sai</label>
-                </div>
-              </div>
-            `).join('')}
-          </div>`;
-        } else if (q.type === 'short') {
-          inputHTML = `<div class="mt-3.5 flex items-center gap-2.5">
-            <input type="number" step="any" placeholder="Nhập đáp án số..." oninput="userAnswers['${q.id}']=this.value" class="bg-slate-950 border border-slate-700 text-cyan-300 rounded-xl px-4 py-2 text-sm font-mono-tech font-bold w-48 focus:border-cyan-400 outline-none" />
-            <span class="text-sm font-semibold text-slate-400">${q.unit || ''}</span>
-          </div>`;
+          inputHTML = `<div class="space-y-2 mt-3.5">${q.statements.map((st, si) => `<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-slate-800 bg-slate-950/60 text-sm"><span class="text-slate-200">${st.text}</span><div class="flex gap-4 shrink-0 font-medium text-slate-300"><label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" class="accent-emerald-400" name="ans-${q.id}-${si}" onchange="setTfAns('${q.id}',${si},true)"> Đúng</label><label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" class="accent-rose-400" name="ans-${q.id}-${si}" onchange="setTfAns('${q.id}',${si},false)"> Sai</label></div></div>`).join('')}</div>`;
+        } else {
+          inputHTML = `<div class="mt-3.5 flex items-center gap-2.5"><input type="number" step="any" placeholder="Nhập đáp án số..." oninput="userAnswers['${q.id}']=this.value" class="bg-slate-950 border border-slate-700 text-cyan-300 rounded-xl px-4 py-2 text-sm font-mono-tech font-bold w-48 focus:border-cyan-400 outline-none" /><span class="text-sm font-semibold text-slate-400">${q.unit || ''}</span></div>`;
         }
-
-        return `
-          <div id="card-${q.id}" class="glass-panel p-6 rounded-2xl">
-            <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="text-xs font-mono-tech font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-white">Câu ${idx + 1} • Lớp ${q.grade}</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${levelColor}">${q.level}</span>
-              <span class="text-xs font-medium text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-2.5 py-0.5 rounded-full">${typeLabel}</span>
-            </div>
-            <p class="text-sm text-slate-100 font-medium leading-relaxed">${q.question}</p>
-            ${inputHTML}
-            <div id="sol-${q.id}" class="hidden mt-4 p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-xs space-y-1.5 text-slate-300">
-              <div id="status-${q.id}" class="font-bold text-sm mb-1.5"></div>
-              <div class="font-bold text-cyan-300">💡 Hướng dẫn tư duy & Lời giải chi tiết:</div>
-              ${q.method.map(m => `<p>• ${m}</p>`).join('')}
-            </div>
-          </div>
-        `;
+        return `<div class="glass-panel p-6 rounded-2xl"><div class="flex flex-wrap items-center gap-2 mb-3"><span class="text-xs font-mono-tech font-bold px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-white">Câu ${idx + 1} • Lớp ${q.grade}</span><span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${levelColor}">${q.level}</span><span class="text-xs font-medium text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 px-2.5 py-0.5 rounded-full">${typeLabel}</span></div><p class="text-sm text-slate-100 font-medium leading-relaxed">${q.question}</p>${inputHTML}<div id="sol-${q.id}" class="hidden mt-4 p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-xs space-y-1.5 text-slate-300"><div id="status-${q.id}" class="font-bold text-sm mb-1.5"></div><div class="font-bold text-cyan-300">💡 Hướng dẫn tư duy:</div>${q.method.map(m => `<p>• ${m}</p>`).join('')}</div></div>`;
       }).join('');
       applyMathToContainer(container);
     }
 
-    function setTfAns(qid, idx, val) {
-      if (!userAnswers[qid]) userAnswers[qid] = {};
-      userAnswers[qid][idx] = val;
-    }
+    function setTfAns(qid, idx, val) { if (!userAnswers[qid]) userAnswers[qid] = {}; userAnswers[qid][idx] = val; }
 
     function gradeAllQuiz() {
       const level = document.getElementById('quiz-level-filter').value;
       const list = QUIZ_DATA.filter(q => level === 'all' || q.level === level);
       let totalScore = 0;
-      let maxScore = list.length;
-
       list.forEach(q => {
-        const solEl = document.getElementById('sol-' + q.id);
+        document.getElementById('sol-' + q.id).classList.remove('hidden');
         const statusEl = document.getElementById('status-' + q.id);
-        solEl.classList.remove('hidden');
-
         if (q.type === 'mcq') {
-          const picked = userAnswers[q.id];
-          if (picked === q.correct) {
-            totalScore += 1;
-            statusEl.innerHTML = `<span class="text-emerald-400">✅ Chính xác! (+1.0 điểm)</span>`;
-          } else {
-            statusEl.innerHTML = `<span class="text-rose-400">❌ Chưa đúng. Đáp án đúng là ${String.fromCharCode(65 + q.correct)}.</span>`;
-          }
+          if (userAnswers[q.id] === q.correct) { totalScore += 1; statusEl.innerHTML = `<span class="text-emerald-400">✅ Chính xác! (+1.0đ)</span>`; }
+          else statusEl.innerHTML = `<span class="text-rose-400">❌ Chưa đúng. Đáp án đúng: ${String.fromCharCode(65 + q.correct)}.</span>`;
         } else if (q.type === 'tf') {
           const ansObj = userAnswers[q.id] || {};
-          let rightCount = 0;
-          q.statements.forEach((st, si) => { if (ansObj[si] === st.answer) rightCount++; });
-          const pts = [0, 0.1, 0.25, 0.5, 1.0][rightCount];
+          let r = 0; q.statements.forEach((st, si) => { if (ansObj[si] === st.answer) r++; });
+          const pts = [0, 0.1, 0.25, 0.5, 1.0][r];
           totalScore += pts;
-          statusEl.innerHTML = rightCount === 4
-            ? `<span class="text-emerald-400">✅ Chính xác cả 4/4 ý! (+1.0 điểm)</span>`
-            : `<span class="text-amber-400">⚠️ Đúng ${rightCount}/4 ý (+${pts} điểm theo thang chuẩn GDPT 2018).</span>`;
-        } else if (q.type === 'short') {
+          statusEl.innerHTML = r === 4 ? `<span class="text-emerald-400">✅ Đúng cả 4/4 ý! (+1.0đ)</span>` : `<span class="text-amber-400">⚠️ Đúng ${r}/4 ý (+${pts}đ).</span>`;
+        } else {
           const val = parseFloat(userAnswers[q.id]);
-          if (!isNaN(val) && Math.abs(val - q.correctValue) <= q.tolerance) {
-            totalScore += 1;
-            statusEl.innerHTML = `<span class="text-emerald-400">✅ Chính xác! Đáp số: ${q.correctValue} ${q.unit} (+1.0 điểm)</span>`;
-          } else {
-            statusEl.innerHTML = `<span class="text-rose-400">❌ Chưa đúng. Đáp số đúng là ${q.correctValue} ${q.unit}.</span>`;
-          }
+          if (!isNaN(val) && Math.abs(val - q.correctValue) <= q.tolerance) { totalScore += 1; statusEl.innerHTML = `<span class="text-emerald-400">✅ Chính xác! (+1.0đ)</span>`; }
+          else statusEl.innerHTML = `<span class="text-rose-400">❌ Chưa đúng. Đáp số đúng: ${q.correctValue} ${q.unit}.</span>`;
         }
       });
-
-      const banner = document.getElementById('quiz-score-banner');
-      banner.classList.remove('hidden');
-      document.getElementById('quiz-score-text').textContent = `${totalScore.toFixed(2)} / ${maxScore.toFixed(2)} điểm`;
+      document.getElementById('quiz-score-banner').classList.remove('hidden');
+      document.getElementById('quiz-score-text').textContent = `${totalScore.toFixed(2)} / ${list.length.toFixed(2)} điểm`;
     }
 
-    function resetQuiz() {
-      userAnswers = {};
-      document.getElementById('quiz-score-banner').classList.add('hidden');
-      renderQuizList();
-    }
+    function resetQuiz() { userAnswers = {}; document.getElementById('quiz-score-banner').classList.add('hidden'); renderQuizList(); }
 
-    // ==================== MODULE 3: PHYSICS SIMULATIONS (RK4 ENGINE) ====================
-    function selectSim(name) {
-      document.getElementById('sim-projectile-panel').classList.toggle('hidden', name !== 'projectile');
-      document.getElementById('sim-shm-panel').classList.toggle('hidden', name !== 'shm');
-      document.getElementById('btn-sim-projectile').className = name === 'projectile'
-        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.3)]'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700';
-      document.getElementById('btn-sim-shm').className = name === 'shm'
-        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.3)]'
-        : 'px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700';
-      if (name === 'projectile') drawProjectileScene();
-      else drawShmScene();
-    }
+    // ==================== MODULE 3: UNIFIED 16-MODEL PHYSICS LAB ENGINE ====================
+    let labGradeFilter = 'all';
+    let currentSimId = 'g10_freefall';
+    let labState = {};
+    let labParams = {};
+    let labRafId = null;
 
-    // --- SIM 1: PROJECTILE RK4 ---
-    let projState = { running: false, t: 0, x: 0, y: 0, vx: 0, vy: 0, trail: [], trailsHistory: [], vHistory: [], hMax: 0 };
-    let projAnimId = null;
-
-    function updateProjLabels() {
-      document.getElementById('val-v0').textContent = document.getElementById('sim-v0').value + ' m/s';
-      document.getElementById('val-angle').textContent = document.getElementById('sim-angle').value + '°';
-      if (!projState.running) drawProjectileScene();
-    }
-
-    function fireProjectile() {
-      const v0 = parseFloat(document.getElementById('sim-v0').value);
-      const ang = parseFloat(document.getElementById('sim-angle').value) * Math.PI / 180;
-      if (projState.trail.length > 1) projState.trailsHistory.push(projState.trail);
-      if (projState.trailsHistory.length > 4) projState.trailsHistory.shift();
-
-      projState.running = true;
-      projState.t = 0; projState.x = 0; projState.y = 0;
-      projState.vx = v0 * Math.cos(ang);
-      projState.vy = v0 * Math.sin(ang);
-      projState.trail = [{ x: 0, y: 0 }];
-      projState.vHistory = [{ t: 0, vx: projState.vx, vy: projState.vy }];
-      projState.hMax = 0;
-
-      if (projAnimId) cancelAnimationFrame(projAnimId);
-      stepProjectile();
-    }
-
-    function resetProjectile() {
-      projState = { running: false, t: 0, x: 0, y: 0, vx: 0, vy: 0, trail: [], trailsHistory: [], vHistory: [], hMax: 0 };
-      if (projAnimId) cancelAnimationFrame(projAnimId);
-      document.getElementById('tele-t').textContent = '0.00 s';
-      document.getElementById('tele-xy').textContent = '(0.0, 0.0) m';
-      document.getElementById('tele-hmax').textContent = '0.00 m';
-      document.getElementById('tele-lmax').textContent = '0.00 m';
-      drawProjectileScene();
-    }
-
-    function projDeriv(vx, vy, g, dragCoeff) {
-      const v = Math.hypot(vx, vy);
-      return { ax: -dragCoeff * v * vx, ay: -g - dragCoeff * v * vy };
-    }
-
-    function stepProjectile() {
-      if (!projState.running) return;
-      const g = parseFloat(document.getElementById('sim-gravity').value);
-      const dragCoeff = document.getElementById('sim-drag').checked ? 0.015 : 0;
-      const dt = 0.025;
-
-      const { vx, vy } = projState;
-      const k1v = projDeriv(vx, vy, g, dragCoeff);
-      const k1x = { dx: vx, dy: vy };
-
-      const k2v = projDeriv(vx + 0.5*dt*k1v.ax, vy + 0.5*dt*k1v.ay, g, dragCoeff);
-      const k2x = { dx: vx + 0.5*dt*k1v.ax, dy: vy + 0.5*dt*k1v.ay };
-
-      const k3v = projDeriv(vx + 0.5*dt*k2v.ax, vy + 0.5*dt*k2v.ay, g, dragCoeff);
-      const k3x = { dx: vx + 0.5*dt*k2v.ax, dy: vy + 0.5*dt*k2v.ay };
-
-      const k4v = projDeriv(vx + dt*k3v.ax, vy + dt*k3v.ay, g, dragCoeff);
-      const k4x = { dx: vx + dt*k3v.ax, dy: vy + dt*k3v.ay };
-
-      projState.x += (dt/6) * (k1x.dx + 2*k2x.dx + 2*k3x.dx + k4x.dx);
-      projState.y += (dt/6) * (k1x.dy + 2*k2x.dy + 2*k3x.dy + k4x.dy);
-      projState.vx += (dt/6) * (k1v.ax + 2*k2v.ax + 2*k3v.ax + k4v.ax);
-      projState.vy += (dt/6) * (k1v.ay + 2*k2v.ay + 2*k3v.ay + k4v.ay);
-      projState.t += dt;
-
-      if (projState.y > projState.hMax) projState.hMax = projState.y;
-      if (projState.y <= 0 && projState.t > 0.05) {
-        projState.y = 0;
-        projState.running = false;
-      }
-
-      projState.trail.push({ x: projState.x, y: projState.y });
-      projState.vHistory.push({ t: projState.t, vx: projState.vx, vy: projState.vy });
-
-      document.getElementById('tele-t').textContent = projState.t.toFixed(2) + ' s';
-      document.getElementById('tele-xy').textContent = `(${projState.x.toFixed(1)}, ${projState.y.toFixed(1)}) m`;
-      document.getElementById('tele-hmax').textContent = projState.hMax.toFixed(2) + ' m';
-      document.getElementById('tele-lmax').textContent = projState.x.toFixed(2) + ' m';
-
-      drawProjectileScene();
-      if (projState.running) projAnimId = requestAnimationFrame(stepProjectile);
-    }
-
-    function drawProjectileScene() {
-      const canvas = document.getElementById('canvas-proj');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-      const scale = 3.2;
-      const ox = 45, oy = H - 35;
-
-      ctx.clearRect(0, 0, W, H);
-
-      // Oscilloscope Grid
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
+    // Helper drawing functions
+    function drawGrid(ctx, W, H, step = 40) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
       ctx.lineWidth = 1;
-      for (let m = 0; m < 230; m += 10) {
-        const px = ox + m * scale;
-        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, oy); ctx.stroke();
-      }
-      for (let m = 0; m < 100; m += 10) {
-        const py = oy - m * scale;
-        ctx.beginPath(); ctx.moveTo(ox, py); ctx.lineTo(W, py); ctx.stroke();
-      }
+      for (let x = 0; x <= W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y <= H; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    }
 
-      // Ground & Axes
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
-
-      // Previous trails
-      projState.trailsHistory.forEach(tr => {
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        tr.forEach((p, i) => i === 0 ? ctx.moveTo(ox + p.x*scale, oy - p.y*scale) : ctx.lineTo(ox + p.x*scale, oy - p.y*scale));
-        ctx.stroke();
-      });
-
-      // Glowing current trail
-      if (projState.trail.length > 1) {
-        ctx.save();
-        ctx.shadowColor = '#22d3ee';
-        ctx.shadowBlur = 10;
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        projState.trail.forEach((p, i) => i === 0 ? ctx.moveTo(ox + p.x*scale, oy - p.y*scale) : ctx.lineTo(ox + p.x*scale, oy - p.y*scale));
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Cannon barrel
-      const ang = parseFloat(document.getElementById('sim-angle').value) * Math.PI / 180;
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(ox + 26*Math.cos(ang), oy - 26*Math.sin(ang));
-      ctx.stroke();
-
-      // Projectile + velocity vector
-      const bx = ox + projState.x * scale;
-      const by = oy - projState.y * scale;
+    function drawArrow(ctx, x1, y1, x2, y2, color, label = '', width = 2.5) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const ang = Math.atan2(dy, dx);
       ctx.save();
-      ctx.shadowColor = '#22d3ee';
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = '#67e8f9';
-      ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-
-      if (projState.running || projState.trail.length > 1) {
-        ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(bx, by);
-        ctx.lineTo(bx + projState.vx * 1.4, by - projState.vy * 1.4);
-        ctx.stroke();
-      }
-
-      // Velocity graph (Oscilloscope style)
-      const gCanvas = document.getElementById('canvas-proj-graph');
-      const gCtx = gCanvas.getContext('2d');
-      const GW = gCanvas.width, GH = gCanvas.height;
-      gCtx.clearRect(0, 0, GW, GH);
-
-      gCtx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-      gCtx.lineWidth = 1;
-      for (let gx = 0; gx < GW; gx += 40) { gCtx.beginPath(); gCtx.moveTo(gx, 0); gCtx.lineTo(gx, GH); gCtx.stroke(); }
-
-      const midY = GH / 2;
-      gCtx.strokeStyle = '#334155'; gCtx.lineWidth = 1.5;
-      gCtx.beginPath(); gCtx.moveTo(0, midY); gCtx.lineTo(GW, midY); gCtx.stroke();
-
-      if (projState.vHistory.length > 1) {
-        const tScale = GW / 10;
-        const vScale = (GH * 0.42) / 45;
-        gCtx.strokeStyle = '#22d3ee'; gCtx.lineWidth = 2.2;
-        gCtx.beginPath();
-        projState.vHistory.forEach((pt, i) => {
-          const px = pt.t * tScale, py = midY - pt.vx * vScale;
-          i === 0 ? gCtx.moveTo(px, py) : gCtx.lineTo(px, py);
-        });
-        gCtx.stroke();
-
-        gCtx.strokeStyle = '#fb7185'; gCtx.lineWidth = 2.2;
-        gCtx.beginPath();
-        projState.vHistory.forEach((pt, i) => {
-          const px = pt.t * tScale, py = midY - pt.vy * vScale;
-          i === 0 ? gCtx.moveTo(px, py) : gCtx.lineTo(px, py);
-        });
-        gCtx.stroke();
-      }
-    }
-
-    // --- SIM 2: SPRING-MASS SHM (RK4) ---
-    let shm = { running: true, t: 0, x: 0.10, v: 0, history: [] };
-
-    function updateShmParams() {
-      const k = parseFloat(document.getElementById('sim-k').value);
-      const m = parseFloat(document.getElementById('sim-m').value);
-      const b = parseFloat(document.getElementById('sim-b').value);
-      document.getElementById('val-k').textContent = k + ' N/m';
-      document.getElementById('val-m').textContent = m.toFixed(1) + ' kg';
-      document.getElementById('val-b').textContent = b.toFixed(2);
-      const omega = Math.sqrt(k / m);
-      document.getElementById('shm-omega').textContent = omega.toFixed(2) + ' rad/s';
-      document.getElementById('shm-period').textContent = (2 * Math.PI / omega).toFixed(2) + ' s';
-    }
-
-    function resetShm() {
-      const A_cm = parseFloat(document.getElementById('sim-a').value);
-      document.getElementById('val-a').textContent = A_cm + ' cm';
-      shm.t = 0; shm.x = A_cm / 100; shm.v = 0; shm.history = [];
-      updateShmParams();
-      drawShmScene();
-    }
-
-    function toggleShm() {
-      shm.running = !shm.running;
-      document.getElementById('btn-shm-toggle').textContent = shm.running ? '⏸ Tạm dừng' : '▶ Tiếp tục';
-      if (shm.running) stepShm();
-    }
-
-    function stepShm() {
-      if (!shm.running) return;
-      const isVisible = !document.getElementById('tab-sim').classList.contains('hidden') && !document.getElementById('sim-shm-panel').classList.contains('hidden');
-      if (isVisible) {
-        const k = parseFloat(document.getElementById('sim-k').value);
-        const m = parseFloat(document.getElementById('sim-m').value);
-        const b = parseFloat(document.getElementById('sim-b').value);
-        const dt = 0.016;
-
-        const acc = (x, v) => -(k / m) * x - (b / m) * v;
-        const k1x = shm.v, k1v = acc(shm.x, shm.v);
-        const k2x = shm.v + 0.5*dt*k1v, k2v = acc(shm.x + 0.5*dt*k1x, k2x);
-        const k3x = shm.v + 0.5*dt*k2v, k3v = acc(shm.x + 0.5*dt*k2x, k3x);
-        const k4x = shm.v + dt*k3v, k4v = acc(shm.x + dt*k3x, k4x);
-
-        shm.x += (dt/6) * (k1x + 2*k2x + 2*k3x + k4x);
-        shm.v += (dt/6) * (k1v + 2*k2v + 2*k3v + k4v);
-        shm.t += dt;
-        shm.history.push({ t: shm.t, x: shm.x });
-        if (shm.history.length > 350) shm.history.shift();
-
-        const wt = 0.5 * k * shm.x * shm.x;
-        const wd = 0.5 * m * shm.v * shm.v;
-        document.getElementById('shm-x').textContent = (shm.x * 100).toFixed(1) + ' cm';
-        document.getElementById('shm-e').textContent = (wt + wd).toFixed(3) + ' J';
-
-        drawShmScene(wt, wd);
-      }
-      requestAnimationFrame(stepShm);
-    }
-
-    function drawShmScene(wt = 0.2, wd = 0) {
-      const canvas = document.getElementById('canvas-shm');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-
-      // Subtle Lab Grid
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
-      ctx.lineWidth = 1;
-      for (let gx = 0; gx < W; gx += 30) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
-
-      const eqX = 320, massY = 120, pxPerMeter = 1000;
-      const massX = eqX + shm.x * pxPerMeter;
-
-      // Wall & Track
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(20, 40, 14, 130);
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; ctx.strokeRect(20, 40, 14, 130);
-      ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(20, 170); ctx.lineTo(540, 170); ctx.stroke();
-
-      // Equilibrium O
-      ctx.strokeStyle = '#64748b'; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(eqX, 45); ctx.lineTo(eqX, 185); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '12px JetBrains Mono'; ctx.fillText('O (x=0)', eqX - 24, 202);
-
-      // Glowing Spring
-      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2.5;
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
       ctx.beginPath();
-      const coils = 12, startX = 34, endX = massX - 26;
-      ctx.moveTo(startX, massY);
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 9*Math.cos(ang - 0.4), y2 - 9*Math.sin(ang - 0.4));
+      ctx.lineTo(x2 - 9*Math.cos(ang + 0.4), y2 - 9*Math.sin(ang + 0.4));
+      ctx.closePath(); ctx.fill();
+      if (label) {
+        ctx.font = 'bold 12px Space Grotesk';
+        ctx.fillText(label, x2 + 6*Math.cos(ang) - 4, y2 + 6*Math.sin(ang) + 4);
+      }
+      ctx.restore();
+    }
+
+    function drawSpring(ctx, x1, y1, x2, y2, coils = 12, amp = 12, color = '#22d3ee') {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      const ux = dx / len, uy = dy / len;
+      const nx = -uy, ny = ux;
+      ctx.save();
+      ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(x1, y1);
       for (let i = 1; i < coils; i++) {
-        const px = startX + (endX - startX) * (i / coils);
-        const py = massY + (i % 2 === 0 ? -14 : 14);
-        ctx.lineTo(px, py);
+        const t = i / coils;
+        const off = (i % 2 === 0 ? -amp : amp);
+        ctx.lineTo(x1 + dx*t + nx*off, y1 + dy*t + ny*off);
       }
-      ctx.lineTo(endX, massY);
+      ctx.lineTo(x2, y2);
       ctx.stroke();
-
-      // Mass block
-      ctx.save();
-      ctx.shadowColor = '#38bdf8';
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = '#0284c7';
-      ctx.fillRect(massX - 26, massY - 26, 52, 52);
-      ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
-      ctx.strokeRect(massX - 26, massY - 26, 52, 52);
       ctx.restore();
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px Space Grotesk'; ctx.fillText('m', massX - 6, massY + 5);
+    }
 
-      // Energy Bars
-      const k = parseFloat(document.getElementById('sim-k').value);
-      const A_m = parseFloat(document.getElementById('sim-a').value) / 100;
-      const wMax = Math.max(0.01, 0.5 * k * A_m * A_m);
-      const barBase = 175, maxH = 120;
+    // Offscreen canvas for 2D wave interference
+    const waveOff = document.createElement('canvas');
+    waveOff.width = 190; waveOff.height = 90;
+    const waveOffCtx = waveOff.getContext('2d');
+    const waveImg = waveOffCtx.createImageData(190, 90);
 
-      const hWd = Math.min(maxH, (wd / wMax) * maxH);
-      const hWt = Math.min(maxH, (wt / wMax) * maxH);
-      const hW = Math.min(maxH, ((wd + wt) / wMax) * maxH);
+    const LAB_SIMS = [
+      // ================= LỚP 10 (9 MÔ HÌNH) =================
+      {
+        id: 'g10_freefall', grade: 10, short: '1. Rơi tự do',
+        title: 'Thí nghiệm Đo gia tốc Rơi tự do (Cổng quang điện)',
+        desc: 'Thả trụ thép rơi qua cổng quang điện A–B để đo thời gian $t$ và nghiệm lại $g = 2s/t^2$.',
+        canvasTitle: '[LAB] Tháp thả bi & Cổng quang điện', scaleText: 'Thước chuẩn mm',
+        graphTitle: '[OSCILLOSCOPE] Đồ thị Vận tốc v(t) = g·t',
+        controls: [
+          { id: 'dist', label: 'Khoảng cách thả s (m)', min: 0.4, max: 2.0, step: 0.1, val: 1.2, unit: 'm' },
+          { id: 'g', label: 'Môi trường trọng lực g', type: 'select', val: '9.81', options: [['9.81','Trái Đất (9.81 m/s²)'],['1.62','Mặt Trăng (1.62 m/s²)'],['3.71','Sao Hỏa (3.71 m/s²)']] }
+        ],
+        actions: [{ label: '▶ Thả trụ thép', primary: true, fn: 'ffDrop' }, { label: '↺ Đặt lại', fn: 'init' }],
+        theory: '<strong>Công thức:</strong> $s = \\frac{1}{2}gt^2 \\Rightarrow g = \\frac{2s}{t^2}$.<br><strong>Thực hành Bài 11 (VL10):</strong> Dùng cổng quang điện loại bỏ sai số phản xạ bấm tay của người.',
+        init: () => { labState = { falling: false, done: false, t: 0, y: 0, v: 0, hist: [] }; },
+        ffDrop: () => { labState = { falling: true, done: false, t: 0, y: 0, v: 0, hist: [{t:0, v:0}] }; },
+        step: (dt) => {
+          if (!labState.falling) return;
+          const g = parseFloat(labParams.g), s = labParams.dist;
+          labState.t += dt * 0.6;
+          labState.y = 0.5 * g * labState.t * labState.t;
+          labState.v = g * labState.t;
+          if (labState.y >= s) {
+            labState.t = Math.sqrt(2 * s / g);
+            labState.y = s; labState.v = g * labState.t;
+            labState.falling = false; labState.done = true;
+          }
+          labState.hist.push({ t: labState.t, v: labState.v });
+        },
+        telemetry: () => {
+          const gMeas = labState.t > 0 ? (2 * labState.y / (labState.t * labState.t)).toFixed(2) : '0.00';
+          return [
+            ['Đồng hồ đo t', labState.t.toFixed(3) + ' s', 'text-cyan-400'],
+            ['Quãng đường s', labState.y.toFixed(2) + ' m', 'text-slate-200'],
+            ['Vận tốc chạm v', labState.v.toFixed(2) + ' m/s', 'text-emerald-400'],
+            ['Gia tốc đo g = 2s/t²', gMeas + ' m/s²', 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const sMax = 2.0, topY = 45, botY = H - 35, pxPerM = (botY - topY) / sMax;
+          // Stand & Ruler
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(210, 25, 16, H - 50);
+          ctx.fillRect(160, H - 30, 220, 12);
+          ctx.strokeStyle = '#475569';
+          for (let m = 0; m <= 20; m++) {
+            const ry = topY + (m * 0.1) * pxPerM;
+            ctx.beginPath(); ctx.moveTo(226, ry); ctx.lineTo(226 + (m%5===0?14:7), ry); ctx.stroke();
+            if (m % 5 === 0) { ctx.fillStyle = '#94a3b8'; ctx.font = '11px JetBrains Mono'; ctx.fillText((m*0.1).toFixed(1)+'m', 172, ry+4); }
+          }
+          // Electromagnet & Gate A
+          ctx.fillStyle = '#0284c7'; ctx.fillRect(260, topY - 18, 48, 16);
+          // Gate B
+          const gateY = topY + labParams.dist * pxPerM;
+          ctx.fillStyle = labState.done ? '#10b981' : '#334155';
+          ctx.fillRect(245, gateY - 6, 80, 12);
+          ctx.strokeStyle = labState.done ? '#34d399' : '#f43f5e';
+          ctx.beginPath(); ctx.moveTo(245, gateY); ctx.lineTo(325, gateY); ctx.stroke();
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '12px Space Grotesk'; ctx.fillText('Cổng quang điện B', 335, gateY + 4);
 
-      ctx.fillStyle = '#10b981'; ctx.fillRect(580, barBase - hWd, 32, hWd);
-      ctx.fillStyle = '#f59e0b'; ctx.fillRect(630, barBase - hWt, 32, hWt);
-      ctx.fillStyle = '#818cf8'; ctx.fillRect(680, barBase - hW, 32, hW);
-      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px JetBrains Mono';
-      ctx.fillText('Wđ', 589, 195); ctx.fillText('Wt', 639, 195); ctx.fillText('W', 692, 195);
+          // Falling sphere
+          const ballY = topY + labState.y * pxPerM;
+          ctx.save(); ctx.shadowColor = '#22d3ee'; ctx.shadowBlur = 12;
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(284, ballY, 10, 0, Math.PI*2); ctx.fill();
+          ctx.restore();
 
-      // Graph x(t) Oscilloscope
-      const gCanvas = document.getElementById('canvas-shm-graph');
-      const gCtx = gCanvas.getContext('2d');
-      gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+          // Digital Timer Display on Canvas
+          ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+          ctx.fillRect(480, 90, 210, 110); ctx.strokeRect(480, 90, 210, 110);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '11px JetBrains Mono'; ctx.fillText('DIGITAL TIMER (MC-964)', 496, 115);
+          ctx.fillStyle = '#22d3ee'; ctx.font = 'bold 34px JetBrains Mono'; ctx.fillText(labState.t.toFixed(3) + ' s', 502, 162);
 
-      gCtx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-      gCtx.lineWidth = 1;
-      for (let gx = 0; gx < gCanvas.width; gx += 40) { gCtx.beginPath(); gCtx.moveTo(gx, 0); gCtx.lineTo(gx, gCanvas.height); gCtx.stroke(); }
+          // Graph v(t)
+          drawGrid(gCtx, GW, GH, 35);
+          if (labState.hist.length > 1) {
+            gCtx.strokeStyle = '#22d3ee'; gCtx.lineWidth = 2.5; gCtx.beginPath();
+            labState.hist.forEach((p, i) => {
+              const px = 20 + (p.t / 1.8) * (GW - 40);
+              const py = GH - 20 - (p.v / 20) * (GH - 40);
+              i === 0 ? gCtx.moveTo(px, py) : gCtx.lineTo(px, py);
+            });
+            gCtx.stroke();
+          }
+        }
+      },
+      {
+        id: 'g10_projectile', grade: 10, short: '2. Ném ngang/xiên',
+        title: 'Chuyển động Ném ngang & Ném xiên (RK4)',
+        desc: 'Đặt độ cao $h_0 > 0, \\alpha = 0^\\circ$ để thành Ném ngang; hoặc $\\alpha > 0^\\circ$ để thành Ném xiên.',
+        canvasTitle: '[OSCILLOSCOPE 01] Quỹ đạo (x - y) & Vectơ vận tốc', scaleText: '1 ô = 10 m',
+        graphTitle: '[OSCILLOSCOPE 02] Đồ thị vx(t) (Cyan) & vy(t) (Rose)',
+        controls: [
+          { id: 'h0', label: 'Độ cao ban đầu h₀', min: 0, max: 40, step: 2, val: 0, unit: 'm' },
+          { id: 'v0', label: 'Vận tốc ban đầu v₀', min: 5, max: 45, step: 1, val: 25, unit: 'm/s' },
+          { id: 'ang', label: 'Góc ném α', min: 0, max: 85, step: 1, val: 45, unit: '°' },
+          { id: 'g', label: 'Trọng lực g', type: 'select', val: '9.81', options: [['9.81','Trái Đất (9.81 m/s²)'],['1.62','Mặt Trăng (1.62 m/s²)'],['3.71','Sao Hỏa (3.71 m/s²)']] },
+          { id: 'drag', label: 'Lực cản không khí (Thực tế)', type: 'checkbox', val: false }
+        ],
+        actions: [{ label: '▶ Phóng vật', primary: true, fn: 'projFire' }, { label: '↺ Xóa vết', fn: 'init' }],
+        theory: '<strong>Ném ngang ($\\alpha=0$):</strong> $t = \\sqrt{\\frac{2h_0}{g}}, \\; L = v_0 t$.<br><strong>Ném xiên ($h_0=0$):</strong> Tầm xa cực đại khi $\\alpha = 45^\\circ$ (nếu không có lực cản).',
+        init: () => { labState = { run: false, t: 0, x: 0, y: labParams.h0 || 0, vx: 0, vy: 0, trail: [], old: [], vh: [], hMax: labParams.h0 || 0 }; },
+        projFire: () => {
+          const old = labState.trail && labState.trail.length > 2 ? [...(labState.old||[]), labState.trail].slice(-4) : (labState.old||[]);
+          const rad = labParams.ang * Math.PI / 180;
+          const vx = labParams.v0 * Math.cos(rad), vy = labParams.v0 * Math.sin(rad);
+          labState = { run: true, t: 0, x: 0, y: labParams.h0, vx, vy, trail: [{x:0, y:labParams.h0}], old, vh: [{t:0, vx, vy}], hMax: labParams.h0 };
+        },
+        step: (dt) => {
+          if (!labState.run) return;
+          const g = parseFloat(labParams.g), dc = labParams.drag ? 0.015 : 0;
+          const deriv = (vx, vy) => { const v = Math.hypot(vx, vy); return { ax: -dc*v*vx, ay: -g - dc*v*vy }; };
+          const h = 0.025, { vx, vy } = labState;
+          const k1v = deriv(vx, vy), k1x = { dx: vx, dy: vy };
+          const k2v = deriv(vx+0.5*h*k1v.ax, vy+0.5*h*k1v.ay), k2x = { dx: vx+0.5*h*k1v.ax, dy: vy+0.5*h*k1v.ay };
+          const k3v = deriv(vx+0.5*h*k2v.ax, vy+0.5*h*k2v.ay), k3x = { dx: vx+0.5*h*k2v.ax, dy: vy+0.5*h*k2v.ay };
+          const k4v = deriv(vx+h*k3v.ax, vy+h*k3v.ay), k4x = { dx: vx+h*k3v.ax, dy: vy+h*k3v.ay };
+          labState.x += (h/6)*(k1x.dx + 2*k2x.dx + 2*k3x.dx + k4x.dx);
+          labState.y += (h/6)*(k1x.dy + 2*k2x.dy + 2*k3x.dy + k4x.dy);
+          labState.vx += (h/6)*(k1v.ax + 2*k2v.ax + 2*k3v.ax + k4v.ax);
+          labState.vy += (h/6)*(k1v.ay + 2*k2v.ay + 2*k3v.ay + k4v.ay);
+          labState.t += h;
+          if (labState.y > labState.hMax) labState.hMax = labState.y;
+          if (labState.y <= 0 && labState.t > 0.04) { labState.y = 0; labState.run = false; }
+          labState.trail.push({ x: labState.x, y: labState.y });
+          labState.vh.push({ t: labState.t, vx: labState.vx, vy: labState.vy });
+        },
+        telemetry: () => [
+          ['Thời gian bay t', labState.t.toFixed(2) + ' s', 'text-cyan-400'],
+          ['Tọa độ (x, y)', `(${labState.x.toFixed(1)}, ${labState.y.toFixed(1)}) m`, 'text-slate-200'],
+          ['Độ cao cực đại H', labState.hMax.toFixed(2) + ' m', 'text-emerald-400'],
+          ['Tầm bay xa L', labState.x.toFixed(2) + ' m', 'text-amber-400']
+        ],
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          const ox = 45, oy = H - 30, sc = 3.2;
+          drawGrid(ctx, W, H, 10 * sc);
+          ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
+          const h0y = oy - labParams.h0 * sc;
+          if (labParams.h0 > 0) { ctx.fillStyle = '#1e293b'; ctx.fillRect(15, h0y, 35, oy - h0y); }
+          (labState.old||[]).forEach(tr => {
+            ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.5; ctx.beginPath();
+            tr.forEach((p,i)=> i===0 ? ctx.moveTo(ox+p.x*sc, oy-p.y*sc) : ctx.lineTo(ox+p.x*sc, oy-p.y*sc)); ctx.stroke();
+          });
+          if (labState.trail.length > 1) {
+            ctx.save(); ctx.shadowColor='#22d3ee'; ctx.shadowBlur=10; ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; ctx.beginPath();
+            labState.trail.forEach((p,i)=> i===0 ? ctx.moveTo(ox+p.x*sc, oy-p.y*sc) : ctx.lineTo(ox+p.x*sc, oy-p.y*sc)); ctx.stroke(); ctx.restore();
+          }
+          const rad = labParams.ang * Math.PI / 180;
+          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ox, h0y); ctx.lineTo(ox+26*Math.cos(rad), h0y-26*Math.sin(rad)); ctx.stroke();
+          const bx = ox + labState.x * sc, by = oy - (labState.run || labState.trail.length > 1 ? labState.y : labParams.h0) * sc;
+          ctx.fillStyle = '#67e8f9'; ctx.beginPath(); ctx.arc(bx, by, 6, 0, Math.PI*2); ctx.fill();
+          if (labState.run || labState.trail.length > 1) drawArrow(ctx, bx, by, bx + labState.vx*1.4, by - labState.vy*1.4, '#fb7185', 'v');
 
-      const midY = gCanvas.height / 2;
-      gCtx.strokeStyle = '#334155'; gCtx.lineWidth = 1.5;
-      gCtx.beginPath(); gCtx.moveTo(0, midY); gCtx.lineTo(gCanvas.width, midY); gCtx.stroke();
+          // Velocity Graph
+          drawGrid(gCtx, GW, GH, 40);
+          const my = GH / 2; gCtx.strokeStyle = '#334155'; gCtx.beginPath(); gCtx.moveTo(0, my); gCtx.lineTo(GW, my); gCtx.stroke();
+          if (labState.vh.length > 1) {
+            const ts = GW / 10, vs = (GH * 0.42) / 45;
+            gCtx.strokeStyle = '#22d3ee'; gCtx.lineWidth = 2; gCtx.beginPath();
+            labState.vh.forEach((p,i)=> i===0 ? gCtx.moveTo(p.t*ts, my-p.vx*vs) : gCtx.lineTo(p.t*ts, my-p.vx*vs)); gCtx.stroke();
+            gCtx.strokeStyle = '#fb7185'; gCtx.lineWidth = 2; gCtx.beginPath();
+            labState.vh.forEach((p,i)=> i===0 ? gCtx.moveTo(p.t*ts, my-p.vy*vs) : gCtx.lineTo(p.t*ts, my-p.vy*vs)); gCtx.stroke();
+          }
+        }
+      },
+      {
+        id: 'g10_incline', grade: 10, short: '3. Mặt phẳng nghiêng',
+        title: 'Chuyển động trên Mặt phẳng nghiêng & Lực ma sát',
+        desc: 'Phân tích vectơ lực và kiểm tra điều kiện vật tự trượt xuống dốc ($\\tan\\alpha > \\mu$).',
+        canvasTitle: '[LAB] Phân tích lực trên Mặt phẳng nghiêng', scaleText: 'g = 9.81 m/s²',
+        graphTitle: '[OSCILLOSCOPE] Đồ thị Vận tốc v(t)',
+        controls: [
+          { id: 'alpha', label: 'Góc nghiêng α', min: 10, max: 55, step: 1, val: 30, unit: '°' },
+          { id: 'mu', label: 'Hệ số ma sát μ', min: 0, max: 0.8, step: 0.05, val: 0.2, unit: '' },
+          { id: 'm', label: 'Khối lượng m', min: 1, max: 10, step: 1, val: 4, unit: 'kg' }
+        ],
+        actions: [{ label: '▶ Thả vật trượt', primary: true, fn: 'incStart' }, { label: '↺ Đặt lại', fn: 'init' }],
+        theory: '<strong>Gia tốc trượt:</strong> $a = g(\\sin\\alpha - \\mu\\cos\\alpha)$ khi $\\tan\\alpha > \\mu$.<br>Nếu $\\tan\\alpha \\le \\mu$: Ma sát nghỉ giữ vật đứng yên ($a = 0$).',
+        init: () => { labState = { run: false, t: 0, s: 0, v: 0, vh: [] }; },
+        incStart: () => { labState = { run: true, t: 0, s: 0, v: 0, vh: [{t:0, v:0}] }; },
+        step: (dt) => {
+          const rad = labParams.alpha * Math.PI / 180;
+          const g = 9.81;
+          const canSlide = Math.tan(rad) > labParams.mu;
+          const a = canSlide ? g * (Math.sin(rad) - labParams.mu * Math.cos(rad)) : 0;
+          labState.a = a;
+          if (!labState.run) return;
+          labState.t += dt;
+          labState.v = a * labState.t;
+          labState.s = 0.5 * a * labState.t * labState.t;
+          if (labState.s >= 4.5 || (!canSlide && labState.t > 1.5)) labState.run = false;
+          labState.vh.push({ t: labState.t, v: labState.v });
+        },
+        telemetry: () => {
+          const rad = labParams.alpha * Math.PI / 180, g = 9.81;
+          const N = labParams.m * g * Math.cos(rad);
+          const canSlide = Math.tan(rad) > labParams.mu;
+          const fms = canSlide ? labParams.mu * N : labParams.m * g * Math.sin(rad);
+          return [
+            ['Trạng thái', canSlide ? 'Đang trượt xuống' : 'Đứng yên (Ma sát nghỉ)', canSlide ? 'text-emerald-400' : 'text-amber-400'],
+            ['Gia tốc a', (labState.a || 0).toFixed(2) + ' m/s²', 'text-cyan-400'],
+            ['Phản lực N', N.toFixed(1) + ' N', 'text-slate-200'],
+            ['Lực ma sát Fms', fms.toFixed(1) + ' N', 'text-rose-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 35);
+          const rad = labParams.alpha * Math.PI / 180;
+          const bx = 580, by = H - 35, slopeLen = 400;
+          const tx = bx - slopeLen * Math.cos(rad), ty = by - slopeLen * Math.sin(rad);
+          // Wedge
+          ctx.fillStyle = 'rgba(30, 41, 59, 0.85)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(tx, by); ctx.lineTo(bx, by); ctx.lineTo(tx, ty); ctx.closePath(); ctx.fill(); ctx.stroke();
 
-      if (shm.history.length > 1) {
-        gCtx.save();
-        gCtx.shadowColor = '#22d3ee';
-        gCtx.shadowBlur = 8;
-        gCtx.strokeStyle = '#38bdf8'; gCtx.lineWidth = 2.5;
-        gCtx.beginPath();
-        shm.history.forEach((pt, idx) => {
-          const px = (idx / 350) * gCanvas.width;
-          const py = midY - pt.x * 520;
-          idx === 0 ? gCtx.moveTo(px, py) : gCtx.lineTo(px, py);
-        });
-        gCtx.stroke();
-        gCtx.restore();
+          // Block position along slope
+          const px = (labState.s / 4.5) * (slopeLen - 70) + 45;
+          const cx = tx + px * Math.cos(rad) + 18 * Math.sin(rad);
+          const cy = ty + px * Math.sin(rad) - 18 * Math.cos(rad);
+
+          ctx.save();
+          ctx.translate(cx, cy); ctx.rotate(rad);
+          ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+          ctx.fillRect(-24, -18, 48, 36); ctx.strokeRect(-24, -18, 48, 36);
+          ctx.restore();
+
+          // Force Vectors
+          const fScale = 2.2;
+          const P = labParams.m * 9.81;
+          const N = P * Math.cos(rad);
+          const fms = Math.tan(rad) > labParams.mu ? labParams.mu * N : P * Math.sin(rad);
+          drawArrow(ctx, cx, cy, cx, cy + Math.min(95, P * fScale), '#f59e0b', 'P');
+          drawArrow(ctx, cx, cy, cx + Math.min(85, N * fScale) * Math.sin(rad), cy - Math.min(85, N * fScale) * Math.cos(rad), '#10b981', 'N');
+          drawArrow(ctx, cx, cy, cx - Math.min(85, fms * fScale) * Math.cos(rad), cy - Math.min(85, fms * fScale) * Math.sin(rad), '#fb7185', 'Fms');
+
+          // Graph v(t)
+          drawGrid(gCtx, GW, GH, 35);
+          if (labState.vh.length > 1) {
+            gCtx.strokeStyle = '#22d3ee'; gCtx.lineWidth = 2.5; gCtx.beginPath();
+            labState.vh.forEach((p, i) => {
+              const gx = 20 + (p.t / 3.0) * (GW - 40), gy = GH - 20 - (p.v / 10) * (GH - 40);
+              i === 0 ? gCtx.moveTo(gx, gy) : gCtx.lineTo(gx, gy);
+            });
+            gCtx.stroke();
+          }
+        }
+      },
+      {
+        id: 'g10_forces', grade: 10, short: '4. Tổng hợp lực',
+        title: 'Thực hành Tổng hợp Lực đồng quy (Hình bình hành)',
+        desc: 'Kéo 2 lực kế với góc hợp $\\theta$ thay đổi để kiểm chứng định lí hàm cosin cho hợp lực.',
+        canvasTitle: '[LAB] Bảng từ & Quy tắc hình bình hành', scaleText: '1 N = 16 px',
+        graphTitle: '[OSCILLOSCOPE] Đường cong Hợp lực F theo góc θ (0° → 180°)',
+        controls: [
+          { id: 'f1', label: 'Độ lớn lực F₁', min: 1, max: 10, step: 0.5, val: 6, unit: 'N' },
+          { id: 'f2', label: 'Độ lớn lực F₂', min: 1, max: 10, step: 0.5, val: 5, unit: 'N' },
+          { id: 'theta', label: 'Góc giữa hai lực θ', min: 0, max: 180, step: 2, val: 60, unit: '°' }
+        ],
+        actions: [],
+        theory: '<strong>Công thức hợp lực:</strong> $F = \\sqrt{F_1^2 + F_2^2 + 2F_1 F_2\\cos\\theta}$.<br>Bất đẳng thức hợp lực: $|F_1 - F_2| \\le F \\le F_1 + F_2$.',
+        init: () => { labState = {}; },
+        step: () => {},
+        telemetry: () => {
+          const rad = labParams.theta * Math.PI / 180;
+          const F = Math.sqrt(labParams.f1**2 + labParams.f2**2 + 2*labParams.f1*labParams.f2*Math.cos(rad));
+          return [
+            ['Lực thành phần F₁, F₂', `${labParams.f1} N, ${labParams.f2} N`, 'text-cyan-400'],
+            ['Góc xen giữa θ', labParams.theta + '°', 'text-slate-200'],
+            ['Độ lớn Hợp lực F', F.toFixed(2) + ' N', 'text-emerald-400'],
+            ['Giới hạn [|F₁-F₂|, F₁+F₂]', `[${Math.abs(labParams.f1-labParams.f2)}, ${labParams.f1+labParams.f2}] N`, 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 32);
+          const ox = 250, oy = 220, sc = 15;
+          const rad = labParams.theta * Math.PI / 180;
+          const x1 = ox + labParams.f1 * sc, y1 = oy;
+          const x2 = ox + labParams.f2 * sc * Math.cos(rad), y2 = oy - labParams.f2 * sc * Math.sin(rad);
+          const xr = x1 + (x2 - ox), yr = y1 + (y2 - oy);
+
+          // Parallelogram dashed lines
+          ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(148,163,184,0.5)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(xr, yr); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.restore();
+
+          // Vectors
+          drawArrow(ctx, ox, oy, x1, y1, '#38bdf8', `F₁ = ${labParams.f1}N`, 3);
+          drawArrow(ctx, ox, oy, x2, y2, '#a78bfa', `F₂ = ${labParams.f2}N`, 3);
+          drawArrow(ctx, ox, oy, xr, yr, '#10b981', `F = ${Math.hypot(xr-ox, yr-oy).toFixed(0)/sc}`, 3.5);
+
+          // Origin ring
+          ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(ox, oy, 7, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+          // Graph F(theta)
+          drawGrid(gCtx, GW, GH, 40);
+          gCtx.strokeStyle = '#10b981'; gCtx.lineWidth = 2.2; gCtx.beginPath();
+          for (let deg = 0; deg <= 180; deg += 2) {
+            const F = Math.sqrt(labParams.f1**2 + labParams.f2**2 + 2*labParams.f1*labParams.f2*Math.cos(deg*Math.PI/180));
+            const gx = 30 + (deg / 180) * (GW - 60);
+            const gy = GH - 20 - (F / 20) * (GH - 40);
+            deg === 0 ? gCtx.moveTo(gx, gy) : gCtx.lineTo(gx, gy);
+          }
+          gCtx.stroke();
+          const curF = Math.sqrt(labParams.f1**2 + labParams.f2**2 + 2*labParams.f1*labParams.f2*Math.cos(rad));
+          const cx = 30 + (labParams.theta / 180) * (GW - 60), cy = GH - 20 - (curF / 20) * (GH - 40);
+          gCtx.fillStyle = '#22d3ee'; gCtx.beginPath(); gCtx.arc(cx, cy, 6, 0, Math.PI*2); gCtx.fill();
+        }
+      },
+      {
+        id: 'g10_moment', grade: 10, short: '5. Moment lực',
+        title: 'Cân bằng Vật rắn & Quy tắc Moment lực (Đòn bẩy)',
+        desc: 'Thay đổi khối lượng $m_1, m_2$ và cánh tay đòn $d_1, d_2$ để đạt trạng thái cân bằng quay.',
+        canvasTitle: '[LAB] Đòn bẩy có trục quay cố định O', scaleText: 'g = 9.81 m/s²',
+        graphTitle: '[CHART] So sánh Moment quay trái M₁ và Moment quay phải M₂',
+        controls: [
+          { id: 'm1', label: 'Khối lượng trái m₁', min: 1, max: 10, step: 1, val: 4, unit: 'kg' },
+          { id: 'd1', label: 'Cánh tay đòn trái d₁', min: 0.2, max: 2.0, step: 0.1, val: 1.0, unit: 'm' },
+          { id: 'm2', label: 'Khối lượng phải m₂', min: 1, max: 10, step: 1, val: 2, unit: 'kg' },
+          { id: 'd2', label: 'Cánh tay đòn phải d₂', min: 0.2, max: 2.0, step: 0.1, val: 2.0, unit: 'm' }
+        ],
+        actions: [],
+        theory: '<strong>Quy tắc Moment:</strong> $\\sum M_{\\text{ngược chiều}} = \\sum M_{\\text{cùng chiều}} \\Leftrightarrow P_1 d_1 = P_2 d_2$.<br>Thử chỉnh $m_1=4, d_1=1.0$ và $m_2=2, d_2=2.0$ để thấy đòn bẩy cân bằng nằm ngang!',
+        init: () => { labState = { ang: 0, angV: 0 }; },
+        step: (dt) => {
+          const M1 = labParams.m1 * 9.81 * labParams.d1;
+          const M2 = labParams.m2 * 9.81 * labParams.d2;
+          const netTau = M2 - M1;
+          const targetAng = Math.max(-0.38, Math.min(0.38, netTau * 0.015));
+          labState.ang += (targetAng - labState.ang) * Math.min(1, dt * 6);
+        },
+        telemetry: () => {
+          const M1 = labParams.m1 * 9.81 * labParams.d1, M2 = labParams.m2 * 9.81 * labParams.d2;
+          const eq = Math.abs(M1 - M2) < 0.05;
+          return [
+            ['Moment quay trái M₁', M1.toFixed(1) + ' N·m', 'text-cyan-400'],
+            ['Moment quay phải M₂', M2.toFixed(1) + ' N·m', 'text-indigo-400'],
+            ['Hiệu Moment |M₁ - M₂|', Math.abs(M1 - M2).toFixed(1) + ' N·m', 'text-amber-400'],
+            ['Trạng thái', eq ? '⚖️ CÂN BẰNG HOÀN HẢO' : (M1 > M2 ? '↙ Nghiêng Trái' : '↘ Nghiêng Phải'), eq ? 'text-emerald-400' : 'text-rose-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const cx = W / 2, cy = 155, pxPerM = 135;
+          // Pivot Stand
+          ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - 28, H - 35); ctx.lineTo(cx + 28, H - 35); ctx.closePath(); ctx.fill();
+          ctx.fillRect(cx - 60, H - 35, 120, 12);
+
+          ctx.save();
+          ctx.translate(cx, cy); ctx.rotate(labState.ang);
+          // Lever Beam
+          ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+          ctx.fillRect(-300, -7, 600, 14); ctx.strokeRect(-300, -7, 600, 14);
+
+          // Left mass
+          const lx = -labParams.d1 * pxPerM;
+          ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(lx, 7); ctx.lineTo(lx, 55); ctx.stroke();
+          ctx.fillStyle = '#22d3ee'; const ls = 24 + labParams.m1 * 2;
+          ctx.fillRect(lx - ls/2, 55, ls, ls);
+          ctx.fillStyle = '#050914'; ctx.font = 'bold 12px JetBrains Mono'; ctx.fillText(labParams.m1+'kg', lx-13, 55+ls/2+4);
+
+          // Right mass
+          const rx = labParams.d2 * pxPerM;
+          ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(rx, 7); ctx.lineTo(rx, 55); ctx.stroke();
+          ctx.fillStyle = '#818cf8'; const rs = 24 + labParams.m2 * 2;
+          ctx.fillRect(rx - rs/2, 55, rs, rs);
+          ctx.fillStyle = '#050914'; ctx.font = 'bold 12px JetBrains Mono'; ctx.fillText(labParams.m2+'kg', rx-13, 55+rs/2+4);
+          ctx.restore();
+
+          // Pivot center pin
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI*2); ctx.fill();
+
+          // Bar chart comparison
+          drawGrid(gCtx, GW, GH, 35);
+          const M1 = labParams.m1 * 9.81 * labParams.d1, M2 = labParams.m2 * 9.81 * labParams.d2;
+          const mMax = 200;
+          gCtx.fillStyle = '#22d3ee'; gCtx.fillRect(80, 40, (M1/mMax)*(GW-180), 34);
+          gCtx.fillStyle = '#818cf8'; gCtx.fillRect(80, 95, (M2/mMax)*(GW-180), 34);
+          gCtx.fillStyle = '#e2e8f0'; gCtx.font = '12px JetBrains Mono';
+          gCtx.fillText(`M₁ = ${M1.toFixed(1)} N·m`, 25, 62);
+          gCtx.fillText(`M₂ = ${M2.toFixed(1)} N·m`, 25, 117);
+        }
+      },
+      {
+        id: 'g10_collision', grade: 10, short: '6. Va chạm & Động lượng',
+        title: 'Thực hành Va chạm & Bảo toàn Động lượng',
+        desc: 'Khảo sát 2 xe trượt trên đệm khí trong va chạm Đàn hồi ($e=1$) và Va chạm Mềm ($e=0$).',
+        canvasTitle: '[LAB] Đệm khí không ma sát & 2 Xe trượt', scaleText: '1 m = 80 px',
+        graphTitle: '[CHART] So sánh Động lượng & Động năng trước/sau va chạm',
+        controls: [
+          { id: 'mode', label: 'Loại va chạm', type: 'select', val: '1', options: [['1','Va chạm Đàn hồi (e = 1)'],['0','Va chạm Mềm / Dính nhau (e = 0)']] },
+          { id: 'm1', label: 'Khối lượng xe 1 (m₁)', min: 1, max: 6, step: 0.5, val: 2, unit: 'kg' },
+          { id: 'v1', label: 'Vận tốc đầu xe 1 (v₁)', min: 1, max: 6, step: 0.5, val: 4, unit: 'm/s' },
+          { id: 'm2', label: 'Khối lượng xe 2 (m₂)', min: 1, max: 6, step: 0.5, val: 3, unit: 'kg' },
+          { id: 'v2', label: 'Vận tốc đầu xe 2 (v₂)', min: -4, max: 2, step: 0.5, val: 0, unit: 'm/s' }
+        ],
+        actions: [{ label: '▶ Cho 2 xe va chạm', primary: true, fn: 'colStart' }, { label: '↺ Đặt lại', fn: 'init' }],
+        theory: '<strong>Bảo toàn động lượng:</strong> $m_1\\vec{v}_1 + m_2\\vec{v}_2 = m_1\\vec{v}_1\' + m_2\\vec{v}_2\'$.<br>Va chạm đàn hồi bảo toàn cả động năng; va chạm mềm có động năng giảm (biến thành nhiệt).',
+        init: () => {
+          labState = { run: false, collided: false, x1: 140, x2: 450, v1: labParams.v1 || 4, v2: labParams.v2 || 0, pInit: 0, kInit: 0 };
+        },
+        colStart: () => {
+          const v1 = labParams.v1, v2 = labParams.v2, m1 = labParams.m1, m2 = labParams.m2;
+          labState = { run: true, collided: false, x1: 130, x2: 450, v1, v2, pInit: m1*v1 + m2*v2, kInit: 0.5*m1*v1*v1 + 0.5*m2*v2*v2 };
+        },
+        step: (dt) => {
+          if (!labState.run) return;
+          const sc = 55;
+          labState.x1 += labState.v1 * sc * dt;
+          labState.x2 += labState.v2 * sc * dt;
+          if (!labState.collided && labState.x1 + 35 >= labState.x2 - 35) {
+            labState.collided = true;
+            const e = parseFloat(labParams.mode), m1 = labParams.m1, m2 = labParams.m2, u1 = labState.v1, u2 = labState.v2;
+            labState.v1 = ((m1 - e*m2)*u1 + m2*(1+e)*u2) / (m1 + m2);
+            labState.v2 = ((m2 - e*m1)*u2 + m1*(1+e)*u1) / (m1 + m2);
+          }
+          if (labState.x1 < 30 || labState.x2 > 730) labState.run = false;
+        },
+        telemetry: () => {
+          const pNow = labParams.m1 * labState.v1 + labParams.m2 * labState.v2;
+          const kNow = 0.5 * labParams.m1 * labState.v1**2 + 0.5 * labParams.m2 * labState.v2**2;
+          return [
+            ['Vận tốc hiện tại (v₁, v₂)', `${labState.v1.toFixed(2)}, ${labState.v2.toFixed(2)} m/s`, 'text-cyan-400'],
+            ['Tổng động lượng p', pNow.toFixed(2) + ' kg·m/s', 'text-emerald-400'],
+            ['Tổng động năng Wđ', kNow.toFixed(2) + ' J', 'text-amber-400'],
+            ['Trạng thái va chạm', labState.collided ? '⚡ Đã va chạm' : 'Chưa va chạm', 'text-slate-300']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 40);
+          const trackY = 230;
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(30, trackY, W - 60, 14);
+          // Cart 1
+          ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+          ctx.fillRect(labState.x1 - 35, trackY - 46, 70, 44); ctx.strokeRect(labState.x1 - 35, trackY - 46, 70, 44);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px JetBrains Mono'; ctx.fillText(`m₁=${labParams.m1}kg`, labState.x1 - 26, trackY - 20);
+          drawArrow(ctx, labState.x1, trackY - 62, labState.x1 + labState.v1*16, trackY - 62, '#22d3ee', `v₁=${labState.v1.toFixed(1)}`);
+
+          // Cart 2
+          ctx.fillStyle = '#6366f1'; ctx.strokeStyle = '#a5b4fc';
+          ctx.fillRect(labState.x2 - 35, trackY - 46, 70, 44); ctx.strokeRect(labState.x2 - 35, trackY - 46, 70, 44);
+          ctx.fillStyle = '#fff'; ctx.fillText(`m₂=${labParams.m2}kg`, labState.x2 - 26, trackY - 20);
+          drawArrow(ctx, labState.x2, trackY - 62, labState.x2 + labState.v2*16, trackY - 62, '#c084fc', `v₂=${labState.v2.toFixed(1)}`);
+
+          // Graph momentum vs kinetic energy
+          drawGrid(gCtx, GW, GH, 35);
+          const pNow = labParams.m1 * labState.v1 + labParams.m2 * labState.v2;
+          const kNow = 0.5 * labParams.m1 * labState.v1**2 + 0.5 * labParams.m2 * labState.v2**2;
+          gCtx.fillStyle = '#10b981'; gCtx.fillRect(150, 35, Math.min(450, Math.abs(pNow)*14), 28);
+          gCtx.fillStyle = '#f59e0b'; gCtx.fillRect(150, 95, Math.min(450, kNow*4), 28);
+          gCtx.fillStyle = '#e2e8f0'; gCtx.font = '12px JetBrains Mono';
+          gCtx.fillText(`∑p = ${pNow.toFixed(2)}`, 20, 54);
+          gCtx.fillText(`∑Wđ = ${kNow.toFixed(2)} J`, 20, 114);
+        }
+      },
+      {
+        id: 'g10_circular', grade: 10, short: '7. Tròn đều & Hướng tâm',
+        title: 'Chuyển động Tròn đều & Lực hướng tâm',
+        desc: 'Quan sát vectơ vận tốc tiếp tuyến $\\vec{v}$ luôn vuông góc với vectơ lực hướng tâm $\\vec{F}_{ht}$.',
+        canvasTitle: '[LAB] Quỹ đạo tròn & Vectơ động học', scaleText: 'Quỹ đạo chuẩn',
+        graphTitle: '[CHART] So sánh Độ lớn Lực hướng tâm Fht',
+        controls: [
+          { id: 'r', label: 'Bán kính quỹ đạo R', min: 0.5, max: 3.0, step: 0.1, val: 1.5, unit: 'm' },
+          { id: 'omega', label: 'Tốc độ góc ω', min: 1, max: 8, step: 0.5, val: 3, unit: 'rad/s' },
+          { id: 'm', label: 'Khối lượng m', min: 0.5, max: 5.0, step: 0.5, val: 1.0, unit: 'kg' }
+        ],
+        actions: [],
+        theory: '<strong>Công thức:</strong> $v = \\omega R$, $a_{ht} = \\frac{v^2}{R} = \\omega^2 R$, $F_{ht} = m\\omega^2 R$.<br>Lực hướng tâm không phải lực mới, mà là hợp lực hướng vào tâm quỹ đạo.',
+        init: () => { labState = { angle: 0 }; },
+        step: (dt) => { labState.angle += labParams.omega * dt; },
+        telemetry: () => {
+          const v = labParams.omega * labParams.r, fht = labParams.m * labParams.omega**2 * labParams.r;
+          return [
+            ['Tốc độ dài v = ωR', v.toFixed(2) + ' m/s', 'text-cyan-400'],
+            ['Gia tốc hướng tâm aht', (labParams.omega**2 * labParams.r).toFixed(2) + ' m/s²', 'text-emerald-400'],
+            ['Lực hướng tâm Fht', fht.toFixed(2) + ' N', 'text-rose-400'],
+            ['Chu kì quay T = 2π/ω', (2*Math.PI/labParams.omega).toFixed(2) + ' s', 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const cx = W / 2, cy = H / 2, rPx = labParams.r * 45;
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+
+          const bx = cx + rPx * Math.cos(labState.angle), by = cy - rPx * Math.sin(labState.angle);
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, by); ctx.stroke();
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI*2); ctx.fill();
+
+          // Velocity tangent & Centripetal force inward
+          const vLen = Math.min(90, labParams.omega * labParams.r * 9);
+          const vx = -Math.sin(labState.angle), vy = -Math.cos(labState.angle);
+          drawArrow(ctx, bx, by, bx + vx*vLen, by + vy*vLen, '#22d3ee', 'v');
+
+          const fLen = Math.min(rPx - 12, Math.max(25, labParams.m * labParams.omega**2 * labParams.r * 1.8));
+          const fx = -Math.cos(labState.angle), fy = Math.sin(labState.angle);
+          drawArrow(ctx, bx, by, bx + fx*fLen, by + fy*fLen, '#fb7185', 'Fht');
+
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI*2); ctx.fill();
+
+          // Graph Fht vs R
+          drawGrid(gCtx, GW, GH, 35);
+          gCtx.strokeStyle = '#fb7185'; gCtx.lineWidth = 2.5; gCtx.beginPath();
+          for (let R = 0.2; R <= 3.0; R += 0.1) {
+            const F = labParams.m * labParams.omega**2 * R;
+            const gx = 30 + (R/3.0)*(GW-60), gy = GH - 20 - Math.min(1, F/150)*(GH-40);
+            R === 0.2 ? gCtx.moveTo(gx, gy) : gCtx.lineTo(gx, gy);
+          }
+          gCtx.stroke();
+        }
+      },
+      {
+        id: 'g10_hooke', grade: 10, short: '8. Định luật Hooke',
+        title: 'Khảo sát Biến dạng Lò xo (Định luật Hooke)',
+        desc: 'Treo các quả nặng lên lò xo để đo độ dãn $\\Delta l$ và kiểm chứng tính tỉ lệ thuận $F_{\\text{đh}} = k|\\Delta l|$.',
+        canvasTitle: '[LAB] Thí nghiệm Lò xo treo thẳng đứng', scaleText: 'l₀ = 20 cm',
+        graphTitle: '[OSCILLOSCOPE] Đường đặc trưng đàn hồi Fđh(Δl)',
+        controls: [
+          { id: 'k', label: 'Độ cứng lò xo k', min: 20, max: 100, step: 5, val: 50, unit: 'N/m' },
+          { id: 'm', label: 'Khối lượng treo m', min: 0, max: 2.0, step: 0.2, val: 0.8, unit: 'kg' }
+        ],
+        actions: [],
+        theory: '<strong>Định luật Hooke:</strong> $F_{\\text{đh}} = k|\\Delta l|$. Khi vật treo cân bằng: $P = mg = k\\Delta l$.',
+        init: () => { labState = { curDl: 0 }; },
+        step: (dt) => {
+          const targetDl = (labParams.m * 9.81) / labParams.k; // meters
+          labState.curDl += (targetDl - labState.curDl) * Math.min(1, dt * 8);
+        },
+        telemetry: () => {
+          const F = labParams.m * 9.81, dlCm = (F / labParams.k) * 100;
+          return [
+            ['Trọng lực P = Fđh', F.toFixed(2) + ' N', 'text-cyan-400'],
+            ['Độ dãn Δl', dlCm.toFixed(2) + ' cm', 'text-emerald-400'],
+            ['Chiều dài mới l', (20 + dlCm).toFixed(2) + ' cm', 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 30);
+          ctx.fillStyle = '#334155'; ctx.fillRect(280, 20, 140, 12);
+          const topY = 32, l0Px = 110, dlPx = labState.curDl * 260;
+          const endY = topY + l0Px + dlPx;
+
+          // Natural length marker
+          ctx.strokeStyle = '#64748b'; ctx.setLineDash([4,4]);
+          ctx.beginPath(); ctx.moveTo(220, topY + l0Px); ctx.lineTo(480, topY + l0Px); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '11px JetBrains Mono'; ctx.fillText('Vị trí l₀ (Δl=0)', 488, topY + l0Px + 4);
+
+          drawSpring(ctx, 350, topY, 350, endY, 14, 15, '#22d3ee');
+          if (labParams.m > 0) {
+            ctx.fillStyle = '#818cf8'; ctx.fillRect(326, endY, 48, 36);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 12px JetBrains Mono'; ctx.fillText(labParams.m.toFixed(1)+'kg', 332, endY+22);
+            drawArrow(ctx, 350, endY+18, 350, endY+18+labParams.m*25, '#f59e0b', 'P');
+            drawArrow(ctx, 350, endY, 350, endY-labParams.m*25, '#10b981', 'Fđh');
+          }
+
+          // Graph F vs dl
+          drawGrid(gCtx, GW, GH, 35);
+          gCtx.strokeStyle = '#22d3ee'; gCtx.lineWidth = 2.5; gCtx.beginPath();
+          gCtx.moveTo(40, GH - 20);
+          const maxDl = 0.5;
+          const endX = 40 + ((labParams.m*9.81/labParams.k)/maxDl)*(GW-80);
+          const endGY = GH - 20 - ((labParams.m*9.81)/25)*(GH-40);
+          gCtx.lineTo(40 + (GW-80)*0.9, GH - 20 - ((labParams.k*maxDl*0.9)/25)*(GH-40));
+          gCtx.stroke();
+          gCtx.fillStyle = '#10b981'; gCtx.beginPath(); gCtx.arc(endX, endGY, 6, 0, Math.PI*2); gCtx.fill();
+        }
+      },
+      {
+        id: 'g10_fluid', grade: 10, short: '9. Áp suất chất lỏng',
+        title: 'Áp suất chất lỏng theo độ sâu ($p = p_0 + \\rho gh$)',
+        desc: 'Khảo sát sự thay đổi áp suất thủy tĩnh theo độ sâu $h$ và khối lượng riêng $\\rho$ của chất lỏng.',
+        canvasTitle: '[LAB] Bình áp suất thủy tĩnh & Tia phun Torricelli', scaleText: 'p₀ = 101325 Pa',
+        graphTitle: '[OSCILLOSCOPE] Đồ thị Áp suất p(h)',
+        controls: [
+          { id: 'rho', label: 'Chất lỏng (ρ)', type: 'select', val: '1000', options: [['1000','Nước tinh khiết (1000 kg/m³)'],['800','Dầu thực vật (800 kg/m³)'],['13600','Thủy ngân (13600 kg/m³)']] },
+          { id: 'h', label: 'Độ sâu đầu đo h', min: 0.5, max: 10, step: 0.5, val: 4.0, unit: 'm' }
+        ],
+        actions: [],
+        theory: '<strong>Công thức cơ bản tĩnh học lưu chất:</strong> $p = p_0 + \\rho g h$.<br>Tốc độ tia nước phun ra ở độ sâu $h$: $v = \\sqrt{2gh}$ (Định luật Torricelli).',
+        init: () => { labState = { t: 0 }; },
+        step: (dt) => { labState.t += dt; },
+        telemetry: () => {
+          const rho = parseFloat(labParams.rho), p = 101325 + rho * 9.81 * labParams.h;
+          return [
+            ['Áp suất chất lỏng ρgh', (rho*9.81*labParams.h/1000).toFixed(2) + ' kPa', 'text-cyan-400'],
+            ['Áp suất tuyệt đối p', (p/1000).toFixed(2) + ' kPa', 'text-emerald-400'],
+            ['Tốc độ tia phun √(2gh)', Math.sqrt(2*9.81*labParams.h).toFixed(2) + ' m/s', 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const rho = parseFloat(labParams.rho);
+          const tankX = 130, tankY = 50, tankW = 240, tankH = 260;
+          const liqColor = rho === 1000 ? 'rgba(14, 165, 233, 0.35)' : (rho === 800 ? 'rgba(245, 158, 11, 0.32)' : 'rgba(148, 163, 184, 0.5)');
+          ctx.fillStyle = liqColor; ctx.fillRect(tankX, tankY + 20, tankW, tankH - 20);
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.strokeRect(tankX, tankY, tankW, tankH);
+
+          // Probe at depth h
+          const py = tankY + 20 + (labParams.h / 10) * (tankH - 35);
+          ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tankX - 15, py); ctx.lineTo(tankX + 120, py); ctx.stroke();
+          ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(tankX + 120, py, 8, 0, Math.PI*2); ctx.fill();
+
+          // Water jet parabola
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath();
+          const vJet = Math.sqrt(2 * 9.81 * labParams.h);
+          for (let t = 0; t < 0.7; t += 0.03) {
+            const jx = tankX + tankW + vJet * 16 * t;
+            const jy = py + 0.5 * 9.81 * 55 * t * t;
+            if (jy > tankY + tankH) break;
+            t === 0 ? ctx.moveTo(jx, jy) : ctx.lineTo(jx, jy);
+          }
+          ctx.stroke();
+
+          // Graph p(h)
+          drawGrid(gCtx, GW, GH, 35);
+          gCtx.strokeStyle = '#10b981'; gCtx.lineWidth = 2.5; gCtx.beginPath();
+          gCtx.moveTo(40, GH - 30);
+          const pMax = 101325 + rho * 9.81 * 10;
+          const curP = 101325 + rho * 9.81 * labParams.h;
+          const px = 40 + (labParams.h/10)*(GW-80), gy = GH - 30 - ((curP - 101325)/(pMax - 101325 + 1))*(GH-55);
+          gCtx.lineTo(40 + (GW-80), 25); gCtx.stroke();
+          gCtx.fillStyle = '#22d3ee'; gCtx.beginPath(); gCtx.arc(px, gy, 6, 0, Math.PI*2); gCtx.fill();
+        }
+      },
+
+      // ================= LỚP 11 (7 MÔ HÌNH) =================
+      {
+        id: 'g11_shm', grade: 11, short: '10. Dao động & Pha',
+        title: 'Con lắc Lò xo, Vòng tròn Pha & Cơ năng (RK4)',
+        desc: 'Đồng bộ chuyển động lò xo thực tế với **Đường tròn lượng giác**, cột năng lượng & đồ thị $x(t)$.',
+        canvasTitle: '[LAB] Lò xo RK4 + Vòng tròn Pha đồng bộ + Cột Năng lượng', scaleText: 'Đơn vị SI',
+        graphTitle: '[OSCILLOSCOPE] Đồ thị Li độ x(t)',
+        controls: [
+          { id: 'k', label: 'Độ cứng k', min: 10, max: 100, step: 5, val: 40, unit: 'N/m' },
+          { id: 'm', label: 'Khối lượng m', min: 0.2, max: 3.0, step: 0.2, val: 1.0, unit: 'kg' },
+          { id: 'a', label: 'Biên độ ban đầu A', min: 3, max: 15, step: 1, val: 10, unit: 'cm' },
+          { id: 'b', label: 'Ma sát tắt dần b', min: 0, max: 0.8, step: 0.05, val: 0, unit: '' }
+        ],
+        actions: [{ label: '⏯ Tạm dừng / Chạy', primary: true, fn: 'shmToggle' }, { label: '↺ Đặt lại', fn: 'init' }],
+        theory: '<strong>Dao động điều hòa:</strong> $x = A\\cos(\\omega t + \\varphi)$ với $\\omega = \\sqrt{k/m}$.<br>Cơ năng $W = \\frac{1}{2}kA^2$ được bảo toàn khi $b = 0$.',
+        init: () => { labState = { run: true, t: 0, x: (labParams.a || 10)/100, v: 0, hist: [] }; },
+        shmToggle: () => { labState.run = !labState.run; },
+        step: (dt) => {
+          if (!labState.run) return;
+          const k = labParams.k, m = labParams.m, b = labParams.b, h = 0.016;
+          const acc = (x, v) => -(k/m)*x - (b/m)*v;
+          const k1x = labState.v, k1v = acc(labState.x, labState.v);
+          const k2x = labState.v + 0.5*h*k1v, k2v = acc(labState.x + 0.5*h*k1x, k2x);
+          const k3x = labState.v + 0.5*h*k2v, k3v = acc(labState.x + 0.5*h*k2x, k3x);
+          const k4x = labState.v + h*k3v, k4v = acc(labState.x + h*k3x, k4x);
+          labState.x += (h/6)*(k1x + 2*k2x + 2*k3x + k4x);
+          labState.v += (h/6)*(k1v + 2*k2v + 2*k3v + k4v);
+          labState.t += h;
+          labState.hist.push({ t: labState.t, x: labState.x });
+          if (labState.hist.length > 350) labState.hist.shift();
+        },
+        telemetry: () => {
+          const w0 = Math.sqrt(labParams.k / labParams.m);
+          const wt = 0.5 * labParams.k * labState.x**2, wd = 0.5 * labParams.m * labState.v**2;
+          return [
+            ['Tần số góc ω₀', w0.toFixed(2) + ' rad/s', 'text-cyan-400'],
+            ['Chu kì T = 2π/ω₀', (2*Math.PI/w0).toFixed(2) + ' s', 'text-slate-200'],
+            ['Li độ x', (labState.x*100).toFixed(1) + ' cm', 'text-emerald-400'],
+            ['Cơ năng W = Wđ + Wt', (wt+wd).toFixed(3) + ' J', 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 32);
+          // 1. Phase Circle on Left (cx=115, cy=180)
+          const pcx = 115, pcy = 180, pR = 75;
+          ctx.strokeStyle = 'rgba(56,189,248,0.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pcx, pcy, pR, 0, Math.PI*2); ctx.stroke();
+          ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(pcx-pR-15, pcy); ctx.lineTo(pcx+pR+15, pcy); ctx.stroke();
+          const A_m = labParams.a / 100;
+          const cosPhi = Math.max(-1, Math.min(1, labState.x / (A_m || 0.1)));
+          const phi = labState.v <= 0 ? Math.acos(cosPhi) : -Math.acos(cosPhi);
+          const px = pcx + pR * Math.cos(phi), py = pcy - pR * Math.sin(phi);
+          ctx.strokeStyle = '#64748b'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, pcy); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pcx, pcy); ctx.lineTo(px, py); ctx.stroke();
+          ctx.fillStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#94a3b8'; ctx.font = '11px JetBrains Mono'; ctx.fillText('Vòng tròn pha', pcx-42, pcy+pR+25);
+
+          // 2. Spring-mass in Center
+          const wallX = 240, eqX = 415, massY = 180;
+          const mx = eqX + labState.x * 750;
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(wallX - 10, 120, 10, 120);
+          ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(wallX, 210); ctx.lineTo(570, 210); ctx.stroke();
+          drawSpring(ctx, wallX, massY, mx - 24, massY, 12, 14, '#22d3ee');
+          ctx.fillStyle = '#0284c7'; ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
+          ctx.fillRect(mx - 24, massY - 24, 48, 48); ctx.strokeRect(mx - 24, massY - 24, 48, 48);
+
+          // 3. Energy Bars on Right
+          const wt = 0.5*labParams.k*labState.x**2, wd = 0.5*labParams.m*labState.v**2;
+          const wMax = Math.max(0.01, 0.5*labParams.k*A_m*A_m), barBase = 250, maxH = 140;
+          ctx.fillStyle = '#10b981'; ctx.fillRect(610, barBase - Math.min(maxH, wd/wMax*maxH), 28, Math.min(maxH, wd/wMax*maxH));
+          ctx.fillStyle = '#f59e0b'; ctx.fillRect(652, barBase - Math.min(maxH, wt/wMax*maxH), 28, Math.min(maxH, wt/wMax*maxH));
+          ctx.fillStyle = '#818cf8'; ctx.fillRect(694, barBase - Math.min(maxH, (wd+wt)/wMax*maxH), 28, Math.min(maxH, (wd+wt)/wMax*maxH));
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '11px JetBrains Mono';
+          ctx.fillText('Wđ', 617, 270); ctx.fillText('Wt', 659, 270); ctx.fillText('W', 704, 270);
+
+          // Graph x(t)
+          drawGrid(gCtx, GW, GH, 40);
+          const midY = GH / 2; gCtx.strokeStyle = '#334155'; gCtx.beginPath(); gCtx.moveTo(0, midY); gCtx.lineTo(GW, midY); gCtx.stroke();
+          if (labState.hist.length > 1) {
+            gCtx.strokeStyle = '#38bdf8'; gCtx.lineWidth = 2.5; gCtx.beginPath();
+            labState.hist.forEach((p,i)=> i===0 ? gCtx.moveTo((i/350)*GW, midY-p.x*460) : gCtx.lineTo((i/350)*GW, midY-p.x*460));
+            gCtx.stroke();
+          }
+        }
+      },
+      {
+        id: 'g11_wave_type', grade: 11, short: '11. Sóng ngang/dọc',
+        title: 'Mô phỏng Sóng ngang & Sóng dọc (Truyền pha)',
+        desc: 'Chú ý hai hạt màu Vàng & Xanh lá chỉ dao động tại chỗ quanh VTCB trong khi đỉnh sóng truyền sang phải!',
+        canvasTitle: '[LAB] Dao động của các phần tử môi trường', scaleText: 'λ = v / f',
+        graphTitle: '[CHART] So sánh phương dao động vs phương truyền sóng',
+        controls: [
+          { id: 'type', label: 'Loại sóng', type: 'select', val: 'trans', options: [['trans','Sóng ngang (Dao động ⊥ truyền sóng)'],['long','Sóng dọc (Dao động ∥ truyền sóng)']] },
+          { id: 'f', label: 'Tần số sóng f', min: 0.5, max: 3.0, step: 0.25, val: 1.5, unit: 'Hz' },
+          { id: 'v', label: 'Tốc độ truyền sóng v', min: 100, max: 400, step: 20, val: 200, unit: 'cm/s' },
+          { id: 'a', label: 'Biên độ sóng A', min: 15, max: 55, step: 5, val: 35, unit: 'mm' }
+        ],
+        actions: [],
+        theory: '<strong>Phương trình sóng:</strong> $u(x,t) = A\\cos\\left(2\\pi f t - \\frac{2\\pi x}{\\lambda}\\right)$.<br>Sóng ngang truyền trong chất rắn & bề mặt lỏng; Sóng dọc truyền trong rắn, lỏng, khí (VD: Sóng âm).',
+        init: () => { labState = { t: 0 }; },
+        step: (dt) => { labState.t += dt; },
+        telemetry: () => {
+          const lam = labParams.v / labParams.f;
+          return [
+            ['Bước sóng λ = v/f', lam.toFixed(1) + ' cm', 'text-cyan-400'],
+            ['Chu kì T = 1/f', (1/labParams.f).toFixed(2) + ' s', 'text-slate-200'],
+            ['Bản chất', labParams.type === 'trans' ? 'Phần tử dao động Lên-Xuống' : 'Phần tử nén-dãn Trái-Phải', 'text-emerald-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const isTrans = labParams.type === 'trans';
+          const lamPx = (labParams.v / labParams.f) * 1.4;
+          const omega = 2 * Math.PI * labParams.f;
+          const midY = H / 2;
+
+          drawArrow(ctx, 40, 45, 220, 45, '#f59e0b', 'Phương truyền sóng v', 2);
+
+          const count = 42;
+          for (let i = 0; i < count; i++) {
+            const x0 = 55 + i * 16;
+            const phase = omega * labState.t - (2 * Math.PI * (x0 - 55)) / lamPx;
+            const u = labParams.a * Math.sin(phase);
+            const px = isTrans ? x0 : x0 + u * 0.45;
+            const py = isTrans ? midY - u : midY;
+
+            if (i === 10 || i === 24) {
+              ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.beginPath(); ctx.moveTo(x0, midY-65); ctx.lineTo(x0, midY+65); ctx.stroke();
+              ctx.fillStyle = i === 10 ? '#f59e0b' : '#10b981';
+              ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI*2); ctx.fill();
+            } else {
+              ctx.fillStyle = '#38bdf8';
+              ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI*2); ctx.fill();
+            }
+          }
+
+          // Secondary: snapshot curve
+          drawGrid(gCtx, GW, GH, 35);
+          gCtx.strokeStyle = '#38bdf8'; gCtx.lineWidth = 2; gCtx.beginPath();
+          for (let x = 0; x <= GW; x += 4) {
+            const ph = omega * labState.t - (2 * Math.PI * x) / lamPx;
+            const y = GH/2 - labParams.a * 0.9 * Math.sin(ph);
+            x === 0 ? gCtx.moveTo(x, y) : gCtx.lineTo(x, y);
+          }
+          gCtx.stroke();
+        }
+      },
+      {
+        id: 'g11_interference', grade: 11, short: '12. Giao thoa sóng',
+        title: 'Giao thoa Sóng nước 2 nguồn kết hợp',
+        desc: 'Quan sát vân cực đại (sáng cyan) và vân cực tiểu (vạch tối đứng yên) trong bể sóng 2D.',
+        canvasTitle: '[2D WAVE TANK] Trường giao thoa sóng 2 nguồn S₁, S₂', scaleText: '60 FPS Real-time',
+        graphTitle: '[INFO] Phân bố biên độ trên đoạn nối S₁S₂',
+        controls: [
+          { id: 'd', label: 'Khoảng cách S₁S₂', min: 4, max: 16, step: 0.5, val: 10, unit: 'cm' },
+          { id: 'lam', label: 'Bước sóng λ', min: 1.2, max: 4.0, step: 0.2, val: 2.2, unit: 'cm' },
+          { id: 'phase', label: 'Pha 2 nguồn', type: 'select', val: '0', options: [['0','Cùng pha (Trung trực là Cực đại)'],['3.14159','Ngược pha (Trung trực là Cực tiểu)']] }
+        ],
+        actions: [],
+        theory: '<strong>Điều kiện cực đại (cùng pha):</strong> $d_2 - d_1 = k\\lambda$.<br>Số dãy cực đại giữa hai nguồn thỏa: $-\\frac{S_1 S_2}{\\lambda} < k < \\frac{S_1 S_2}{\\lambda}$.',
+        init: () => { labState = { t: 0 }; },
+        step: (dt) => { labState.t += dt * 4; },
+        telemetry: () => {
+          const kMax = Math.floor((labParams.d - 0.01) / labParams.lam);
+          const numMax = labParams.phase === '0' ? (2 * kMax + 1) : (2 * Math.floor(labParams.d / labParams.lam + 0.5));
+          return [
+            ['Tỉ số S₁S₂ / λ', (labParams.d / labParams.lam).toFixed(2), 'text-cyan-400'],
+            ['Số dãy Cực đại trên S₁S₂', numMax + ' dãy', 'text-emerald-400'],
+            ['Trạng thái trung trực', labParams.phase === '0' ? 'Cực đại giao thoa' : 'Cực tiểu giao thoa', 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          const ow = 190, oh = 90, pxPerCm = 8.5;
+          const dPx = labParams.d * pxPerCm, lamPx = labParams.lam * pxPerCm;
+          const s1x = ow/2 - dPx/2, s2x = ow/2 + dPx/2, sy = oh/2;
+          const k = (2 * Math.PI) / lamPx, dPhi = parseFloat(labParams.phase), wt = labState.t * 2.5;
+          const data = waveImg.data;
+
+          for (let y = 0; y < oh; y++) {
+            for (let x = 0; x < ow; x++) {
+              const r1 = Math.hypot(x - s1x, y - sy);
+              const r2 = Math.hypot(x - s2x, y - sy);
+              const u = Math.cos(wt - k*r1) + Math.cos(wt - k*r2 + dPhi); // [-2, 2]
+              const val = (u + 2) * 0.25; // [0, 1]
+              const idx = (y * ow + x) * 4;
+              data[idx]     = Math.floor(val * 40);
+              data[idx + 1] = Math.floor(val * 210);
+              data[idx + 2] = Math.floor(40 + val * 215);
+              data[idx + 3] = 255;
+            }
+          }
+          waveOffCtx.putImageData(waveImg, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(waveOff, 0, 0, W, H);
+
+          // Draw sources S1, S2
+          const scaleX = W / ow, scaleY = H / oh;
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath(); ctx.arc(s1x*scaleX, sy*scaleY, 6, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.arc(s2x*scaleX, sy*scaleY, 6, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px JetBrains Mono';
+          ctx.fillText('S₁', s1x*scaleX - 20, sy*scaleY - 10); ctx.fillText('S₂', s2x*scaleX + 8, sy*scaleY - 10);
+
+          // Amplitude along S1S2 line
+          drawGrid(gCtx, GW, GH, 35);
+          gCtx.strokeStyle = '#22d3ee'; gCtx.lineWidth = 2; gCtx.beginPath();
+          for (let px = 0; px <= GW; px += 3) {
+            const xCm = (px / GW) * labParams.d;
+            const dDiff = Math.abs(2 * xCm - labParams.d);
+            const amp = Math.abs(Math.cos((Math.PI * dDiff)/labParams.lam - dPhi/2));
+            const gy = GH - 20 - amp * (GH - 40);
+            px === 0 ? gCtx.moveTo(px, gy) : gCtx.lineTo(px, gy);
+          }
+          gCtx.stroke();
+        }
+      },
+      {
+        id: 'g11_standing', grade: 11, short: '13. Sóng dừng',
+        title: 'Sóng dừng trên dây & Hiện tượng Cộng hưởng',
+        desc: 'Điều chỉnh tần số $f$ để tìm đúng tần số riêng sinh ra các bó sóng rõ nét (Nút & Bụng sóng).',
+        canvasTitle: '[LAB] Dao động Sóng dừng trên dây căng', scaleText: 'v = 24 m/s',
+        graphTitle: '[OSCILLOSCOPE] Đường cong Cộng hưởng Biên độ theo f',
+        controls: [
+          { id: 'bound', label: 'Điều kiện 2 đầu dây', type: 'select', val: 'fixed', options: [['fixed','Hai đầu cố định (L = k·λ/2)'],['free','Một đầu tự do (L = (2k+1)·λ/4)']] },
+          { id: 'L', label: 'Chiều dài dây L', min: 1.0, max: 3.0, step: 0.2, val: 2.0, unit: 'm' },
+          { id: 'f', label: 'Tần số rung f', min: 4, max: 42, step: 1, val: 18, unit: 'Hz' }
+        ],
+        actions: [{ label: '✨ Bắt đúng cộng hưởng gần nhất', primary: true, fn: 'snapResonance' }],
+        theory: '<strong>Hai đầu cố định:</strong> $f = k\\frac{v}{2L}$ ($k$ bó sóng).<br><strong>Một đầu tự do:</strong> $f = (2k+1)\\frac{v}{4L}$. Khoảng cách 2 nút liên tiếp là $\\frac{\\lambda}{2}$.',
+        init: () => { labState = { t: 0 }; },
+        snapResonance: () => {
+          const v = 24, L = labParams.L;
+          const df = labParams.bound === 'fixed' ? v/(2*L) : v/(4*L);
+          let bestF = df;
+          if (labParams.bound === 'fixed') {
+            const k = Math.max(1, Math.round(labParams.f / df));
+            bestF = k * df;
+          } else {
+            const k = Math.max(0, Math.round((labParams.f / df - 1) / 2));
+            bestF = (2*k + 1) * df;
+          }
+          labParams.f = Math.min(42, Math.max(4, Math.round(bestF)));
+          renderLabControls();
+        },
+        step: (dt) => { labState.t += dt; },
+        telemetry: () => {
+          const v = 24, L = labParams.L, f = labParams.f;
+          const lam = v / f;
+          const kVal = labParams.bound === 'fixed' ? (2*L/lam) : (2*L/lam - 0.5);
+          const isRes = Math.abs(kVal - Math.round(kVal)) < 0.08 && Math.round(kVal) >= (labParams.bound === 'fixed' ? 1 : 0);
+          return [
+            ['Bước sóng λ = v/f', lam.toFixed(2) + ' m', 'text-cyan-400'],
+            ['Khoảng cách 2 nút λ/2', (lam/2).toFixed(2) + ' m', 'text-slate-200'],
+            ['Trạng thái cộng hưởng', isRes ? '✨ ĐẠT CỘNG HƯỞNG!' : 'Chưa cộng hưởng (Biên độ nhỏ)', isRes ? 'text-emerald-400' : 'text-amber-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const v = 24, L = labParams.L, f = labParams.f, lam = v / f;
+          const sx = 80, ex = W - 80, lenPx = ex - sx, midY = H / 2;
+          const kExact = (2 * L) / lam;
+          const kTarget = labParams.bound === 'fixed' ? Math.max(1, Math.round(kExact)) : Math.max(0.5, Math.round(kExact - 0.5) + 0.5);
+          const detune = Math.abs(kExact - kTarget);
+          const amp = 75 / (1 + 25 * detune * detune);
+          const cosT = Math.cos(2 * Math.PI * f * labState.t * 0.35);
+
+          // Envelope dashed
+          ctx.strokeStyle = 'rgba(56,189,248,0.22)'; ctx.setLineDash([4,4]);
+          ctx.beginPath();
+          for (let i = 0; i <= 100; i++) {
+            const u = i / 100, x = sx + u * lenPx;
+            const env = amp * Math.sin((2 * Math.PI * (u * L)) / lam);
+            i === 0 ? ctx.moveTo(x, midY - env) : ctx.lineTo(x, midY - env);
+          }
+          ctx.stroke(); ctx.setLineDash([]);
+
+          // Active glowing string
+          ctx.save(); ctx.shadowColor = '#22d3ee'; ctx.shadowBlur = 10;
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath();
+          for (let i = 0; i <= 140; i++) {
+            const u = i / 140, x = sx + u * lenPx;
+            const y = midY - amp * Math.sin((2 * Math.PI * (u * L)) / lam) * cosT;
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke(); ctx.restore();
+
+          // Endpoints
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(sx, midY, 6, 0, Math.PI*2); ctx.fill();
+          if (labParams.bound === 'fixed') { ctx.beginPath(); ctx.arc(ex, midY, 6, 0, Math.PI*2); ctx.fill(); }
+
+          // Resonance curve
+          drawGrid(gCtx, GW, GH, 35);
+          gCtx.strokeStyle = '#10b981'; gCtx.lineWidth = 2; gCtx.beginPath();
+          for (let ff = 4; ff <= 42; ff += 0.5) {
+            const ke = (2 * L * ff) / v;
+            const kt = labParams.bound === 'fixed' ? Math.max(1, Math.round(ke)) : Math.max(0.5, Math.round(ke - 0.5) + 0.5);
+            const a = 1 / (1 + 25 * (ke - kt)**2);
+            const gx = 30 + ((ff - 4)/38)*(GW - 60), gy = GH - 20 - a*(GH - 40);
+            ff === 4 ? gCtx.moveTo(gx, gy) : gCtx.lineTo(gx, gy);
+          }
+          gCtx.stroke();
+          const cx = 30 + ((f - 4)/38)*(GW - 60);
+          gCtx.strokeStyle = '#f43f5e'; gCtx.beginPath(); gCtx.moveTo(cx, 10); gCtx.lineTo(cx, GH-10); gCtx.stroke();
+        }
+      },
+      {
+        id: 'g11_efield', grade: 11, short: '14. Điện trường Coulomb',
+        title: 'Tương tác Tĩnh điện & Đường sức Điện trường',
+        desc: 'Quan sát hình dạng đường sức điện trường của hệ 2 điện tích điểm và tính lực tương tác Coulomb.',
+        canvasTitle: '[LAB] Phổ đường sức Điện trường E = E₁ + E₂', scaleText: 'k = 9·10⁹ N·m²/C²',
+        graphTitle: '[OSCILLOSCOPE] Đồ thị Lực Coulomb F theo khoảng cách r',
+        controls: [
+          { id: 'q1', label: 'Điện tích q₁ (μC)', min: -5, max: 5, step: 1, val: 4, unit: 'μC' },
+          { id: 'q2', label: 'Điện tích q₂ (μC)', min: -5, max: 5, step: 1, val: -4, unit: 'μC' },
+          { id: 'r', label: 'Khoảng cách r', min: 10, max: 50, step: 2, val: 24, unit: 'cm' }
+        ],
+        actions: [],
+        theory: '<strong>Định luật Coulomb:</strong> $F = 9\\cdot 10^9 \\frac{|q_1 q_2|}{r^2}$.<br>Đường sức điện đi RA từ điện tích dương ($q > 0$) và đi VÀO điện tích âm ($q < 0$).',
+        init: () => { labState = {}; },
+        step: () => {},
+        telemetry: () => {
+          const rM = labParams.r / 100;
+          const F = 9e9 * Math.abs(labParams.q1*1e-6 * labParams.q2*1e-6) / (rM * rM);
+          const same = labParams.q1 * labParams.q2 > 0;
+          return [
+            ['Lực tương tác F', F.toFixed(2) + ' N', 'text-cyan-400'],
+            ['Tính chất tương tác', (labParams.q1===0||labParams.q2===0) ? 'Không tương tác' : (same ? 'ĐẨY NHAU (Cùng dấu)' : 'HÚT NHAU (Trái dấu)'), same ? 'text-amber-400' : 'text-emerald-400']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const dPx = labParams.r * 7;
+          const c1x = W/2 - dPx/2, c2x = W/2 + dPx/2, cy = H/2;
+          const q1 = labParams.q1, q2 = labParams.q2;
+
+          // Trace field lines
+          const traceLine = (sx, sy, dir) => {
+            ctx.beginPath(); ctx.moveTo(sx, sy);
+            let x = sx, y = sy;
+            for (let i = 0; i < 110; i++) {
+              const dx1 = x - c1x, dy1 = y - cy, r1_3 = Math.pow(dx1*dx1 + dy1*dy1 + 16, 1.5);
+              const dx2 = x - c2x, dy2 = y - cy, r2_3 = Math.pow(dx2*dx2 + dy2*dy2 + 16, 1.5);
+              const ex = q1*dx1/r1_3 + q2*dx2/r2_3;
+              const ey = q1*dy1/r1_3 + q2*dy2/r2_3;
+              const mag = Math.hypot(ex, ey);
+              if (mag < 1e-9) break;
+              x += dir * (ex / mag) * 6; y += dir * (ey / mag) * 6;
+              ctx.lineTo(x, y);
+              if (x < 0 || x > W || y < 0 || y > H) break;
+              if (Math.hypot(x - c1x, y - cy) < 14 || Math.hypot(x - c2x, y - cy) < 14) break;
+            }
+            ctx.stroke();
+          };
+
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)'; ctx.lineWidth = 1.4;
+          const nLines = 14;
+          if (q1 !== 0) {
+            for (let i = 0; i < nLines; i++) {
+              const a = (i / nLines) * Math.PI * 2;
+              traceLine(c1x + 16*Math.cos(a), cy + 16*Math.sin(a), q1 > 0 ? 1 : -1);
+            }
+          }
+          if (q2 !== 0) {
+            for (let i = 0; i < nLines; i++) {
+              const a = (i / nLines) * Math.PI * 2;
+              traceLine(c2x + 16*Math.cos(a), cy + 16*Math.sin(a), q2 > 0 ? 1 : -1);
+            }
+          }
+
+          // Draw charges
+          const drawQ = (x, q, lbl) => {
+            ctx.fillStyle = q > 0 ? '#f43f5e' : (q < 0 ? '#38bdf8' : '#64748b');
+            ctx.beginPath(); ctx.arc(x, cy, 15, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 12px JetBrains Mono';
+            ctx.fillText((q>0?'+':'') + q + 'μC', x - 16, cy + 4);
+          };
+          drawQ(c1x, q1); drawQ(c2x, q2);
+
+          // Graph F(r)
+          drawGrid(gCtx, GW, GH, 35);
+          gCtx.strokeStyle = '#a78bfa'; gCtx.lineWidth = 2.5; gCtx.beginPath();
+          for (let r = 10; r <= 50; r += 1) {
+            const F = 9e9 * Math.abs(q1*1e-6 * q2*1e-6) / ((r/100)**2);
+            const gx = 30 + ((r-10)/40)*(GW-60), gy = GH - 20 - Math.min(1, F/25)*(GH-40);
+            r === 10 ? gCtx.moveTo(gx, gy) : gCtx.lineTo(gx, gy);
+          }
+          gCtx.stroke();
+        }
+      },
+      {
+        id: 'g11_capacitor', grade: 11, short: '15. Tụ điện phẳng',
+        title: 'Khảo sát Tụ điện phẳng & Năng lượng Điện trường',
+        desc: 'Thay đổi diện tích bản cực $S$, khoảng cách $d$ và điện môi $\\varepsilon$ để quan sát $C, Q, W$.',
+        canvasTitle: '[LAB] Cấu tạo Tụ điện phẳng & Điện trường đều E', scaleText: 'ε₀ = 8.854·10⁻¹² F/m',
+        graphTitle: '[CHART] Tỉ lệ Điện dung C và Năng lượng W',
+        controls: [
+          { id: 'S', label: 'Diện tích đối diện S', min: 50, max: 300, step: 25, val: 150, unit: 'cm²' },
+          { id: 'd', label: 'Khoảng cách 2 bản d', min: 1, max: 10, step: 0.5, val: 3, unit: 'mm' },
+          { id: 'eps', label: 'Điện môi ε', type: 'select', val: '1', options: [['1','Không khí / Chân không (ε = 1)'],['2.2','Giấy tẩm dầu (ε = 2.2)'],['6','Mica / Thủy tinh (ε = 6)']] },
+          { id: 'U', label: 'Hiệu điện thế U', min: 0, max: 24, step: 2, val: 12, unit: 'V' }
+        ],
+        actions: [],
+        theory: '<strong>Điện dung tụ phẳng:</strong> $C = \\frac{\\varepsilon\\varepsilon_0 S}{d}$.<br><strong>Điện tích & Năng lượng:</strong> $Q = C \\cdot U$, $W = \\frac{1}{2}CU^2$.',
+        init: () => { labState = {}; },
+        step: () => {},
+        telemetry: () => {
+          const eps = parseFloat(labParams.eps), S = labParams.S * 1e-4, d = labParams.d * 1e-3;
+          const C = 8.854e-12 * eps * S / d; // F
+          const Q = C * labParams.U, W = 0.5 * C * labParams.U**2, E = labParams.U / d;
+          return [
+            ['Điện dung C', (C * 1e12).toFixed(2) + ' pF', 'text-cyan-400'],
+            ['Điện tích tích trữ Q', (Q * 1e12).toFixed(1) + ' pC', 'text-emerald-400'],
+            ['Cường độ điện trường E', (E / 1000).toFixed(2) + ' kV/m', 'text-amber-400'],
+            ['Năng lượng W', (W * 1e12).toFixed(1) + ' pJ', 'text-indigo-300']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const cy = H / 2, plateW = 120 + (labParams.S / 300) * 260, gap = 28 + labParams.d * 14;
+          const px = W/2 - plateW/2;
+          const eps = parseFloat(labParams.eps);
+
+          // Dielectric slab
+          if (eps > 1) {
+            ctx.fillStyle = eps === 2.2 ? 'rgba(245, 158, 11, 0.22)' : 'rgba(139, 92, 246, 0.25)';
+            ctx.fillRect(px + 6, cy - gap/2 + 6, plateW - 12, gap - 12);
+          }
+
+          // Top plate (+) & Bottom plate (-)
+          ctx.fillStyle = '#f43f5e'; ctx.fillRect(px, cy - gap/2 - 12, plateW, 12);
+          ctx.fillStyle = '#38bdf8'; ctx.fillRect(px, cy + gap/2, plateW, 12);
+
+          // Electric field arrows if U > 0
+          if (labParams.U > 0) {
+            const lines = Math.floor(plateW / 32);
+            for (let i = 1; i < lines; i++) {
+              const ax = px + (i / lines) * plateW;
+              drawArrow(ctx, ax, cy - gap/2 + 4, ax, cy + gap/2 - 4, 'rgba(34,211,238,0.65)', '', 1.8);
+            }
+          }
+          ctx.fillStyle = '#e2e8f0'; ctx.font = '12px JetBrains Mono';
+          ctx.fillText(`+Q (${labParams.U}V)`, px, cy - gap/2 - 20);
+          ctx.fillText(`-Q (0V)`, px, cy + gap/2 + 28);
+
+          // Bar chart
+          drawGrid(gCtx, GW, GH, 35);
+          const C_pF = (8.854e-12 * eps * (labParams.S*1e-4) / (labParams.d*1e-3)) * 1e12;
+          gCtx.fillStyle = '#22d3ee'; gCtx.fillRect(140, 45, Math.min(500, C_pF * 0.4), 30);
+          gCtx.fillStyle = '#e2e8f0'; gCtx.font = '12px JetBrains Mono';
+          gCtx.fillText(`C = ${C_pF.toFixed(1)} pF`, 20, 65);
+        }
+      },
+      {
+        id: 'g11_circuit', grade: 11, short: '16. Đo E, r (Mạch điện)',
+        title: 'Thực hành Đo Suất điện động $\\mathscr{E}$ & Điện trở trong $r$',
+        desc: 'Thay đổi biến trở $R_N$, đọc Vôn kế $U$ và Ampe kế $I$, bấm **"Ghi điểm đo"** để dựng đồ thị $U(I)$.',
+        canvasTitle: '[LAB] Mạch điện kín đo Suất điện động & Điện trở trong', scaleText: 'Định luật Ôm toàn mạch',
+        graphTitle: '[OSCILLOSCOPE] Đường đặc trưng Vôn-Ampe U = E - I·r',
+        controls: [
+          { id: 'E', label: 'Suất điện động nguồn ℰ', min: 3, max: 12, step: 0.5, val: 9.0, unit: 'V' },
+          { id: 'r', label: 'Điện trở trong r', min: 0.5, max: 5.0, step: 0.5, val: 1.5, unit: 'Ω' },
+          { id: 'Rn', label: 'Biến trở mạch ngoài Rₙ', min: 1, max: 20, step: 0.5, val: 4.5, unit: 'Ω' }
+        ],
+        actions: [{ label: '📍 Ghi điểm đo vào đồ thị U-I', primary: true, fn: 'recUI' }, { label: '↺ Xóa điểm đo', fn: 'init' }],
+        theory: '<strong>Định luật Ôm toàn mạch:</strong> $I = \\frac{\\mathscr{E}}{R_N + r}$ và $U = \\mathscr{E} - I \\cdot r$.<br>Giao điểm của đường $U(I)$ với trục tung ($I=0$) chính là $\\mathscr{E}$, độ dốc là $-r$.',
+        init: () => { labState = { t: 0, pts: [] }; },
+        recUI: () => {
+          const I = labParams.E / (labParams.Rn + labParams.r), U = labParams.E - I * labParams.r;
+          labState.pts.push({ I, U });
+        },
+        step: (dt) => {
+          const I = labParams.E / (labParams.Rn + labParams.r);
+          labState.t += dt * I * 0.6;
+        },
+        telemetry: () => {
+          const I = labParams.E / (labParams.Rn + labParams.r), U = labParams.E - I * labParams.r;
+          return [
+            ['Ampe kế I', I.toFixed(2) + ' A', 'text-cyan-400'],
+            ['Vôn kế ngoài U', U.toFixed(2) + ' V', 'text-emerald-400'],
+            ['Công suất mạch ngoài P', (U * I).toFixed(2) + ' W', 'text-amber-400'],
+            ['Số điểm đã ghi', (labState.pts || []).length + ' điểm', 'text-indigo-300']
+          ];
+        },
+        draw: (ctx, W, H, gCtx, GW, GH) => {
+          drawGrid(ctx, W, H, 36);
+          const x1 = 180, x2 = 580, y1 = 80, y2 = 270;
+          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+          ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+
+          // Moving current particles around loop
+          const perim = 2 * ((x2 - x1) + (y2 - y1));
+          for (let i = 0; i < 16; i++) {
+            const s = ((labState.t * 140 + i * (perim / 16)) % perim);
+            let px, py;
+            const w = x2 - x1, h = y2 - y1;
+            if (s < w) { px = x1 + s; py = y1; }
+            else if (s < w + h) { px = x2; py = y1 + (s - w); }
+            else if (s < 2*w + h) { px = x2 - (s - w - h); py = y2; }
+            else { px = x1; py = y2 - (s - 2*w - h); }
+            ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI*2); ctx.fill();
+          }
+
+          // Battery on top
+          ctx.fillStyle = '#050914'; ctx.fillRect(350, y1 - 20, 60, 40);
+          ctx.strokeStyle = '#10b981'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(368, y1-18); ctx.lineTo(368, y1+18); ctx.stroke();
+          ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(388, y1-10); ctx.lineTo(388, y1+10); ctx.stroke();
+          ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px JetBrains Mono'; ctx.fillText(`ℰ=${labParams.E}V, r=${labParams.r}Ω`, 320, y1 - 30);
+
+          // Variable Resistor on bottom
+          ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 2.5;
+          ctx.fillRect(330, y2 - 16, 100, 32); ctx.strokeRect(330, y2 - 16, 100, 32);
+          ctx.fillStyle = '#e2e8f0'; ctx.fillText(`Rₙ = ${labParams.Rn} Ω`, 345, y2 + 5);
+
+          // Ammeter on right
+          ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#22d3ee'; ctx.beginPath(); ctx.arc(x2, (y1+y2)/2, 22, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#22d3ee'; ctx.fillText('A', x2 - 4, (y1+y2)/2 + 5);
+
+          // Graph U(I)
+          drawGrid(gCtx, GW, GH, 35);
+          const Imax = 12, Umax = 14;
+          const ox = 45, oy = GH - 25, gw = GW - 75, gh = GH - 45;
+          ctx.strokeStyle = '#334155';
+          gCtx.strokeStyle = '#334155'; gCtx.beginPath(); gCtx.moveTo(ox, 15); gCtx.lineTo(ox, oy); gCtx.lineTo(GW-20, oy); gCtx.stroke();
+
+          // Theoretical line
+          gCtx.strokeStyle = 'rgba(56,189,248,0.45)'; gCtx.setLineDash([4,4]); gCtx.beginPath();
+          gCtx.moveTo(ox, oy - (labParams.E/Umax)*gh);
+          const iShort = labParams.E / labParams.r;
+          gCtx.lineTo(ox + (iShort/Imax)*gw, oy);
+          gCtx.stroke(); gCtx.setLineDash([]);
+
+          // Recorded points
+          (labState.pts || []).forEach(p => {
+            gCtx.fillStyle = '#f59e0b';
+            gCtx.beginPath(); gCtx.arc(ox + (p.I/Imax)*gw, oy - (p.U/Umax)*gh, 5, 0, Math.PI*2); gCtx.fill();
+          });
+
+          // Current point
+          const curI = labParams.E / (labParams.Rn + labParams.r), curU = labParams.E - curI * labParams.r;
+          gCtx.fillStyle = '#10b981';
+          gCtx.beginPath(); gCtx.arc(ox + (curI/Imax)*gw, oy - (curU/Umax)*gh, 6.5, 0, Math.PI*2); gCtx.fill();
+          gCtx.fillStyle = '#cbd5e1'; gCtx.font = '11px JetBrains Mono';
+          gCtx.fillText('U(V)', 8, 22); gCtx.fillText('I(A)', GW - 38, oy + 14);
+        }
       }
+    ];
+
+    function filterSimGrade(g) {
+      labGradeFilter = g;
+      ['all', 10, 11].forEach(k => {
+        const btn = document.getElementById('sim-filter-' + k);
+        btn.className = k === g
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800';
+      });
+      renderSimCatalog();
+    }
+
+    function renderSimCatalog() {
+      const list = LAB_SIMS.filter(s => labGradeFilter === 'all' || s.grade === labGradeFilter);
+      const container = document.getElementById('sim-catalog');
+      container.innerHTML = list.map(s => {
+        const active = s.id === currentSimId;
+        return `
+          <button onclick="selectLabSim('${s.id}')" class="text-left p-2.5 rounded-xl border text-xs transition ${active ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-[0_0_12px_rgba(6,182,212,0.25)]' : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-600'}">
+            <div class="text-[10px] font-mono-tech ${s.grade===10?'text-cyan-400':'text-indigo-400'}">Lớp ${s.grade}</div>
+            <div class="font-bold truncate mt-0.5">${s.short}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLabSim(simId) {
+      currentSimId = simId;
+      const sim = LAB_SIMS.find(s => s.id === simId);
+      if (!sim) return;
+
+      labParams = {};
+      sim.controls.forEach(c => { labParams[c.id] = c.type === 'select' || c.type === 'checkbox' ? c.val : parseFloat(c.val); });
+      sim.init();
+
+      document.getElementById('lab-badge').textContent = `Vật lí ${sim.grade}`;
+      document.getElementById('lab-title').textContent = sim.title;
+      document.getElementById('lab-desc').innerHTML = sim.desc;
+      document.getElementById('lab-canvas-title').textContent = sim.canvasTitle;
+      document.getElementById('lab-canvas-scale').textContent = sim.scaleText;
+      document.getElementById('lab-graph-title').textContent = sim.graphTitle;
+      document.getElementById('lab-theory').innerHTML = sim.theory;
+
+      renderSimCatalog();
+      renderLabControls();
+      renderLabActions();
+      applyMathToContainer(document.getElementById('tab-sim'));
+      renderCurrentSimFrame();
+    }
+
+    function renderLabControls() {
+      const sim = LAB_SIMS.find(s => s.id === currentSimId);
+      const container = document.getElementById('lab-controls');
+      container.innerHTML = sim.controls.map(c => {
+        if (c.type === 'select') {
+          return `<div><label class="block text-xs text-slate-300 mb-1">${c.label}:</label><select onchange="onLabParam('${c.id}', this.value)" class="w-full bg-slate-950 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 text-xs">${c.options.map(o => `<option value="${o[0]}" ${String(labParams[c.id])===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`;
+        }
+        if (c.type === 'checkbox') {
+          return `<label class="flex items-center gap-2 text-xs cursor-pointer bg-slate-900/80 p-2.5 rounded-xl border border-slate-800"><input type="checkbox" ${labParams[c.id]?'checked':''} onchange="onLabParam('${c.id}', this.checked)" class="accent-cyan-400" /> <span class="text-slate-300">${c.label}</span></label>`;
+        }
+        return `<div><div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${c.label}:</span><strong id="lbl-${c.id}" class="text-cyan-400 font-mono-tech">${labParams[c.id]} ${c.unit}</strong></div><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${labParams[c.id]}" oninput="onLabParam('${c.id}', parseFloat(this.value), '${c.unit}')" class="w-full accent-cyan-400" /></div>`;
+      }).join('');
+    }
+
+    function renderLabActions() {
+      const sim = LAB_SIMS.find(s => s.id === currentSimId);
+      document.getElementById('lab-actions').innerHTML = sim.actions.map(a => `
+        <button onclick="runLabAction('${a.fn}')" class="${a.primary ? 'flex-1 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold shadow-[0_0_12px_rgba(6,182,212,0.3)]' : 'px-3.5 bg-slate-800 text-slate-300 border border-slate-700 font-semibold'} py-2 rounded-xl text-xs transition hover:opacity-90">${a.label}</button>
+      `).join('');
+    }
+
+    function onLabParam(id, val, unit = '') {
+      labParams[id] = val;
+      const lbl = document.getElementById('lbl-' + id);
+      if (lbl) lbl.textContent = val + ' ' + unit;
+    }
+
+    function runLabAction(fnName) {
+      const sim = LAB_SIMS.find(s => s.id === currentSimId);
+      if (sim && typeof sim[fnName] === 'function') sim[fnName]();
+    }
+
+    function renderCurrentSimFrame() {
+      const sim = LAB_SIMS.find(s => s.id === currentSimId);
+      if (!sim) return;
+      const c1 = document.getElementById('lab-canvas-main'), c2 = document.getElementById('lab-canvas-graph');
+      const ctx = c1.getContext('2d'), gCtx = c2.getContext('2d');
+      ctx.clearRect(0, 0, c1.width, c1.height);
+      gCtx.clearRect(0, 0, c2.width, c2.height);
+      sim.draw(ctx, c1.width, c1.height, gCtx, c2.width, c2.height);
+
+      const tele = sim.telemetry();
+      document.getElementById('lab-telemetry').innerHTML = tele.map(t => `<div class="flex justify-between"><span class="text-slate-400">${t[0]}:</span><span class="${t[2]}">${t[1]}</span></div>`).join('');
+    }
+
+    function startLabLoop() {
+      if (labRafId) cancelAnimationFrame(labRafId);
+      let last = performance.now();
+      const loop = (now) => {
+        if (activeTab !== 'sim') { labRafId = null; return; }
+        const dt = Math.min(0.04, (now - last) / 1000);
+        last = now;
+        const sim = LAB_SIMS.find(s => s.id === currentSimId);
+        if (sim) {
+          sim.step(dt);
+          renderCurrentSimFrame();
+        }
+        labRafId = requestAnimationFrame(loop);
+      };
+      labRafId = requestAnimationFrame(loop);
     }
 
     // ==================== MODULE 4: FORMULA SOLVER & UNIT CONVERTER ====================
     const FORMULAS_CALC = {
       kinematics: {
         tex: 'v^2 - v_0^2 = 2 \\cdot a \\cdot s',
-        vars: [
-          { id: 'v', label: 'Vận tốc sau v (m/s)' },
-          { id: 'v0', label: 'Vận tốc đầu v₀ (m/s)' },
-          { id: 'a', label: 'Gia tốc a (m/s²)' },
-          { id: 's', label: 'Quãng đường / độ dời s (m)' }
-        ],
+        vars: [{ id: 'v', label: 'Vận tốc sau v (m/s)' }, { id: 'v0', label: 'Vận tốc đầu v₀ (m/s)' }, { id: 'a', label: 'Gia tốc a (m/s²)' }, { id: 's', label: 'Quãng đường s (m)' }],
         solve: (vals) => {
-          if (vals.v === null) {
-            const inner = vals.v0**2 + 2*vals.a*vals.s;
-            if (inner < 0) return { err: 'Biểu thức dưới căn âm ($v_0^2 + 2as < 0$), vật không thể đi hết quãng đường này!' };
-            const res = Math.sqrt(inner);
-            return {
-              steps: [`Rút ẩn: $v = \\sqrt{v_0^2 + 2as}$`, `Thay số: $v = \\sqrt{${vals.v0}^2 + 2 \\cdot (${vals.a}) \\cdot ${vals.s}}$`],
-              ans: `$v = ${res.toFixed(4)}\\text{ m/s}$`
-            };
-          }
-          if (vals.v0 === null) {
-            const inner = vals.v**2 - 2*vals.a*vals.s;
-            if (inner < 0) return { err: 'Không tồn tại $v_0$ thực vì $v^2 - 2as < 0$.' };
-            const res = Math.sqrt(inner);
-            return {
-              steps: [`Rút ẩn: $v_0 = \\sqrt{v^2 - 2as}$`, `Thay số: $v_0 = \\sqrt{${vals.v}^2 - 2 \\cdot (${vals.a}) \\cdot ${vals.s}}$`],
-              ans: `$v_0 = ${res.toFixed(4)}\\text{ m/s}$`
-            };
-          }
-          if (vals.a === null) {
-            if (vals.s === 0) return { err: 'Quãng đường $s$ phải khác 0.' };
-            const res = (vals.v**2 - vals.v0**2) / (2 * vals.s);
-            return {
-              steps: [`Rút ẩn: $a = \\frac{v^2 - v_0^2}{2s}$`, `Thay số: $a = \\frac{${vals.v}^2 - ${vals.v0}^2}{2 \\cdot ${vals.s}}$`],
-              ans: `$a = ${res.toFixed(4)}\\text{ m/s}^2$`
-            };
-          }
-          if (vals.s === null) {
-            if (vals.a === 0) return { err: 'Gia tốc $a$ phải khác 0.' };
-            const res = (vals.v**2 - vals.v0**2) / (2 * vals.a);
-            return {
-              steps: [`Rút ẩn: $s = \\frac{v^2 - v_0^2}{2a}$`, `Thay số: $s = \\frac{${vals.v}^2 - ${vals.v0}^2}{2 \\cdot (${vals.a})}$`],
-              ans: `$s = ${res.toFixed(4)}\\text{ m}$`
-            };
-          }
+          if (vals.v === null) { const i = vals.v0**2 + 2*vals.a*vals.s; return i < 0 ? { err: 'Biểu thức dưới căn âm!' } : { steps: [`Rút ẩn: $v = \\sqrt{v_0^2 + 2as}$`], ans: `$v = ${Math.sqrt(i).toFixed(4)}\\text{ m/s}$` }; }
+          if (vals.v0 === null) { const i = vals.v**2 - 2*vals.a*vals.s; return i < 0 ? { err: 'Căn âm!' } : { steps: [`Rút ẩn: $v_0 = \\sqrt{v^2 - 2as}$`], ans: `$v_0 = ${Math.sqrt(i).toFixed(4)}\\text{ m/s}$` }; }
+          if (vals.a === null) return vals.s === 0 ? { err: '$s \\ne 0$' } : { steps: [`$a = \\frac{v^2 - v_0^2}{2s}$`], ans: `$a = ${((vals.v**2-vals.v0**2)/(2*vals.s)).toFixed(4)}\\text{ m/s}^2$` };
+          return vals.a === 0 ? { err: '$a \\ne 0$' } : { steps: [`$s = \\frac{v^2 - v_0^2}{2a}$`], ans: `$s = ${((vals.v**2-vals.v0**2)/(2*vals.a)).toFixed(4)}\\text{ m}$` };
         }
       },
       shm_period: {
         tex: 'T = 2\\pi\\sqrt{\\frac{m}{k}}',
-        vars: [
-          { id: 'T', label: 'Chu kì T (s)' },
-          { id: 'm', label: 'Khối lượng m (kg)' },
-          { id: 'k', label: 'Độ cứng k (N/m)' }
-        ],
+        vars: [{ id: 'T', label: 'Chu kì T (s)' }, { id: 'm', label: 'Khối lượng m (kg)' }, { id: 'k', label: 'Độ cứng k (N/m)' }],
         solve: (vals) => {
-          if (vals.T === null) {
-            if (vals.m <= 0 || vals.k <= 0) return { err: '$m, k$ phải dương.' };
-            const res = 2 * Math.PI * Math.sqrt(vals.m / vals.k);
-            return { steps: [`Thay số: $T = 2\\pi\\sqrt{\\frac{${vals.m}}{${vals.k}}}$`], ans: `$T = ${res.toFixed(4)}\\text{ s}$` };
-          }
-          if (vals.m === null) {
-            const res = (vals.T / (2 * Math.PI))**2 * vals.k;
-            return { steps: [`Bình phương hai vế: $m = k \\cdot \\left(\\frac{T}{2\\pi}\\right)^2$`], ans: `$m = ${res.toFixed(4)}\\text{ kg}$` };
-          }
-          if (vals.k === null) {
-            const res = vals.m / (vals.T / (2 * Math.PI))**2;
-            return { steps: [`Bình phương hai vế: $k = m \\cdot \\left(\\frac{2\\pi}{T}\\right)^2$`], ans: `$k = ${res.toFixed(4)}\\text{ N/m}$` };
-          }
+          if (vals.T === null) return { steps: [`$T = 2\\pi\\sqrt{\\frac{${vals.m}}{${vals.k}}}$`], ans: `$T = ${(2*Math.PI*Math.sqrt(vals.m/vals.k)).toFixed(4)}\\text{ s}$` };
+          if (vals.m === null) return { steps: [`$m = k\\left(\\frac{T}{2\\pi}\\right)^2$`], ans: `$m = ${((vals.T/(2*Math.PI))**2 * vals.k).toFixed(4)}\\text{ kg}$` };
+          return { steps: [`$k = m\\left(\\frac{2\\pi}{T}\\right)^2$`], ans: `$k = ${(vals.m/(vals.T/(2*Math.PI))**2).toFixed(4)}\\text{ N/m}$` };
         }
       },
       coulomb: {
         tex: 'F = 9\\cdot 10^9 \\cdot \\frac{|q_1 q_2|}{\\varepsilon r^2}',
-        vars: [
-          { id: 'F', label: 'Lực tương tác F (N)' },
-          { id: 'q1', label: 'Điện tích |q₁| (C)' },
-          { id: 'q2', label: 'Điện tích |q₂| (C)' },
-          { id: 'eps', label: 'Hằng số điện môi ε (chân không = 1)' },
-          { id: 'r', label: 'Khoảng cách r (m)' }
-        ],
+        vars: [{ id: 'F', label: 'Lực F (N)' }, { id: 'q1', label: '|q₁| (C)' }, { id: 'q2', label: '|q₂| (C)' }, { id: 'eps', label: 'ε (chân không = 1)' }, { id: 'r', label: 'Khoảng cách r (m)' }],
         solve: (vals) => {
           const K = 9e9;
-          if (vals.F === null) {
-            const res = K * Math.abs(vals.q1 * vals.q2) / (vals.eps * vals.r**2);
-            return { steps: [`Thay số: $F = 9\\cdot 10^9 \\frac{|${vals.q1}\\cdot ${vals.q2}|}{${vals.eps}\\cdot ${vals.r}^2}$`], ans: `$F = ${res.toExponential(4)}\\text{ N}$` };
-          }
-          if (vals.r === null) {
-            const res = Math.sqrt(K * Math.abs(vals.q1 * vals.q2) / (vals.eps * vals.F));
-            return { steps: [`Rút ẩn: $r = \\sqrt{\\frac{k|q_1 q_2|}{\\varepsilon F}}$`], ans: `$r = ${res.toFixed(4)}\\text{ m}$` };
-          }
-          return { err: 'Hãy để trống $F$ hoặc $r$ để giải nhanh.' };
+          if (vals.F === null) return { steps: [`$F = 9\\cdot 10^9 \\frac{|q_1 q_2|}{\\varepsilon r^2}$`], ans: `$F = ${(K*Math.abs(vals.q1*vals.q2)/(vals.eps*vals.r**2)).toExponential(4)}\\text{ N}$` };
+          if (vals.r === null) return { steps: [`$r = \\sqrt{\\frac{k|q_1 q_2|}{\\varepsilon F}}$`], ans: `$r = ${Math.sqrt(K*Math.abs(vals.q1*vals.q2)/(vals.eps*vals.F)).toFixed(4)}\\text{ m}$` };
+          return { err: 'Hãy để trống $F$ hoặc $r$.' };
         }
       },
       heat: {
         tex: 'Q = m \\cdot c \\cdot \\Delta t',
-        vars: [
-          { id: 'Q', label: 'Nhiệt lượng Q (J)' },
-          { id: 'm', label: 'Khối lượng m (kg)' },
-          { id: 'c', label: 'Nhiệt dung riêng c (J/kg.K)' },
-          { id: 'dt', label: 'Độ biến thiên nhiệt độ Δt (°C hoặc K)' }
-        ],
+        vars: [{ id: 'Q', label: 'Nhiệt lượng Q (J)' }, { id: 'm', label: 'Khối lượng m (kg)' }, { id: 'c', label: 'Nhiệt dung riêng c (J/kg.K)' }, { id: 'dt', label: 'Δt (°C hoặc K)' }],
         solve: (vals) => {
-          if (vals.Q === null) return { steps: [`$Q = ${vals.m} \\cdot ${vals.c} \\cdot ${vals.dt}$`], ans: `$Q = ${(vals.m*vals.c*vals.dt).toFixed(2)}\\text{ J}$` };
-          if (vals.m === null) return { steps: [`$m = \\frac{Q}{c \\cdot \\Delta t}$`], ans: `$m = ${(vals.Q/(vals.c*vals.dt)).toFixed(4)}\\text{ kg}$` };
-          if (vals.c === null) return { steps: [`$c = \\frac{Q}{m \\cdot \\Delta t}$`], ans: `$c = ${(vals.Q/(vals.m*vals.dt)).toFixed(2)}\\text{ J/(kg.K)}$` };
-          if (vals.dt === null) return { steps: [`$\\Delta t = \\frac{Q}{m \\cdot c}$`], ans: `$\\Delta t = ${(vals.Q/(vals.m*vals.c)).toFixed(2)}\\text{ K (hoặc }^\\circ\\text{C)}$` };
+          if (vals.Q === null) return { steps: [`$Q = m c \\Delta t$`], ans: `$Q = ${(vals.m*vals.c*vals.dt).toFixed(2)}\\text{ J}$` };
+          if (vals.m === null) return { steps: [`$m = \\frac{Q}{c\\Delta t}$`], ans: `$m = ${(vals.Q/(vals.c*vals.dt)).toFixed(4)}\\text{ kg}$` };
+          if (vals.c === null) return { steps: [`$c = \\frac{Q}{m\\Delta t}$`], ans: `$c = ${(vals.Q/(vals.m*vals.dt)).toFixed(2)}\\text{ J/(kg.K)}$` };
+          return { steps: [`$\\Delta t = \\frac{Q}{mc}$`], ans: `$\\Delta t = ${(vals.Q/(vals.m*vals.c)).toFixed(2)}\\text{ K}$` };
         }
       },
       clapeyron: {
         tex: 'p \\cdot V = n \\cdot 8{,}31 \\cdot T',
-        vars: [
-          { id: 'p', label: 'Áp suất p (Pa)' },
-          { id: 'V', label: 'Thể tích V (m³)' },
-          { id: 'n', label: 'Số mol n (mol)' },
-          { id: 'T', label: 'Nhiệt độ tuyệt đối T (K)' }
-        ],
+        vars: [{ id: 'p', label: 'Áp suất p (Pa)' }, { id: 'V', label: 'Thể tích V (m³)' }, { id: 'n', label: 'Số mol n (mol)' }, { id: 'T', label: 'Nhiệt độ T (K)' }],
         solve: (vals) => {
           const R = 8.31;
           if (vals.p === null) return { steps: [`$p = \\frac{nRT}{V}$`], ans: `$p = ${(vals.n*R*vals.T/vals.V).toFixed(2)}\\text{ Pa}$` };
           if (vals.V === null) return { steps: [`$V = \\frac{nRT}{p}$`], ans: `$V = ${(vals.n*R*vals.T/vals.p).toFixed(5)}\\text{ m}^3$` };
           if (vals.n === null) return { steps: [`$n = \\frac{pV}{RT}$`], ans: `$n = ${(vals.p*vals.V/(R*vals.T)).toFixed(4)}\\text{ mol}$` };
-          if (vals.T === null) {
-            const res = vals.p*vals.V/(vals.n*R);
-            return { steps: [`$T = \\frac{pV}{nR}$`], ans: `$T = ${res.toFixed(2)}\\text{ K} \\approx ${(res-273).toFixed(2)}^\\circ\\text{C}$` };
-          }
+          const T = vals.p*vals.V/(vals.n*R);
+          return { steps: [`$T = \\frac{pV}{nR}$`], ans: `$T = ${T.toFixed(2)}\\text{ K} \\approx ${(T-273).toFixed(2)}^\\circ\\text{C}$` };
         }
       }
     };
 
     function renderCalcInputs() {
-      const key = document.getElementById('calc-formula-select').value;
-      const f = FORMULAS_CALC[key];
+      const f = FORMULAS_CALC[document.getElementById('calc-formula-select').value];
       const preview = document.getElementById('calc-formula-preview');
-      preview.innerHTML = `$$${f.tex}$$`;
-      applyMathToContainer(preview);
-
-      document.getElementById('calc-inputs').innerHTML = f.vars.map(v => `
-        <div>
-          <label class="block text-xs font-medium text-slate-300 mb-1">${v.label}</label>
-          <input id="calc-in-${v.id}" type="number" step="any" placeholder="Để trống nếu cần tìm..." class="w-full bg-slate-950 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 text-sm font-mono-tech focus:border-cyan-400 outline-none" />
-        </div>
-      `).join('');
+      preview.innerHTML = `$$${f.tex}$$`; applyMathToContainer(preview);
+      document.getElementById('calc-inputs').innerHTML = f.vars.map(v => `<div><label class="block text-xs font-medium text-slate-300 mb-1">${v.label}</label><input id="calc-in-${v.id}" type="number" step="any" placeholder="Để trống nếu cần tìm..." class="w-full bg-slate-950 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 text-sm font-mono-tech focus:border-cyan-400 outline-none" /></div>`).join('');
       document.getElementById('calc-result').classList.add('hidden');
     }
 
     function solveFormula() {
-      const key = document.getElementById('calc-formula-select').value;
-      const f = FORMULAS_CALC[key];
-      const vals = {};
-      let emptyCount = 0;
-
-      f.vars.forEach(v => {
-        const raw = document.getElementById('calc-in-' + v.id).value.trim();
-        if (raw === '') { vals[v.id] = null; emptyCount++; }
-        else vals[v.id] = parseFloat(raw);
-      });
-
-      const resEl = document.getElementById('calc-result');
-      resEl.classList.remove('hidden');
-
-      if (emptyCount !== 1) {
-        resEl.innerHTML = `<p class="text-amber-400">⚠️ Vui lòng nhập đầy đủ các đại lượng đã biết và <strong>để trống đúng 1 ô</strong> đại lượng cần tìm!</p>`;
-        return;
-      }
-
+      const f = FORMULAS_CALC[document.getElementById('calc-formula-select').value];
+      const vals = {}; let emp = 0;
+      f.vars.forEach(v => { const r = document.getElementById('calc-in-'+v.id).value.trim(); if (r==='') { vals[v.id]=null; emp++; } else vals[v.id]=parseFloat(r); });
+      const resEl = document.getElementById('calc-result'); resEl.classList.remove('hidden');
+      if (emp !== 1) { resEl.innerHTML = `<p class="text-amber-400">⚠️ Vui lòng để trống đúng 1 ô cần tìm!</p>`; return; }
       const out = f.solve(vals);
-      if (out.err) {
-        resEl.innerHTML = `<p class="text-rose-400">❌ ${out.err}</p>`;
-      } else {
-        resEl.innerHTML = `
-          <div class="text-xs font-mono-tech uppercase text-cyan-400 font-bold">Các bước biến đổi đại số</div>
-          ${out.steps.map(s => `<p class="text-slate-200">• ${s}</p>`).join('')}
-          <div class="pt-2 border-t border-slate-800 text-base font-bold text-emerald-400">Đáp số: ${out.ans}</div>
-        `;
-      }
+      resEl.innerHTML = out.err ? `<p class="text-rose-400">❌ ${out.err}</p>` : `<div class="text-xs font-mono-tech uppercase text-cyan-400 font-bold">Các bước biến đổi</div>${out.steps.map(s=>`<p class="text-slate-200">• ${s}</p>`).join('')}<div class="pt-2 border-t border-slate-800 text-base font-bold text-emerald-400">Đáp số: ${out.ans}</div>`;
       applyMathToContainer(resEl);
     }
 
-    // --- UNIT CONVERTER ---
-    const UNITS = {
-      speed: { 'm/s': 1, 'km/h': 1/3.6, 'cm/s': 0.01 },
-      energy: { 'J': 1, 'kJ': 1000, 'kWh': 3.6e6, 'eV': 1.602e-19, 'cal': 4.184 },
-      pressure: { 'Pa': 1, 'atm': 101325, 'mmHg': 133.322, 'bar': 100000 }
-    };
-
+    const UNITS = { speed: {'m/s':1,'km/h':1/3.6,'cm/s':0.01}, energy: {'J':1,'kJ':1000,'kWh':3.6e6,'eV':1.602e-19,'cal':4.184}, pressure: {'Pa':1,'atm':101325,'mmHg':133.322,'bar':100000} };
     function renderUnitOptions() {
-      const cat = document.getElementById('unit-category').value;
-      const fromEl = document.getElementById('unit-from');
-      const toEl = document.getElementById('unit-to');
-      const keys = cat === 'temp' ? ['°C', 'K'] : Object.keys(UNITS[cat]);
-      fromEl.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
-      toEl.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
-      if (keys.length > 1) {
-        fromEl.selectedIndex = cat === 'speed' ? 1 : 0;
-        toEl.selectedIndex = cat === 'speed' ? 0 : 1;
-      }
+      const cat = document.getElementById('unit-category').value, f = document.getElementById('unit-from'), t = document.getElementById('unit-to');
+      const keys = cat === 'temp' ? ['°C','K'] : Object.keys(UNITS[cat]);
+      f.innerHTML = keys.map(k=>`<option value="${k}">${k}</option>`).join(''); t.innerHTML = keys.map(k=>`<option value="${k}">${k}</option>`).join('');
+      if (keys.length > 1) { f.selectedIndex = cat === 'speed' ? 1 : 0; t.selectedIndex = cat === 'speed' ? 0 : 1; }
       convertUnit();
     }
-
     function convertUnit() {
-      const cat = document.getElementById('unit-category').value;
-      const val = parseFloat(document.getElementById('unit-input-val').value);
-      const from = document.getElementById('unit-from').value;
-      const to = document.getElementById('unit-to').value;
-      const outEl = document.getElementById('unit-output-val');
-
+      const cat = document.getElementById('unit-category').value, val = parseFloat(document.getElementById('unit-input-val').value);
+      const from = document.getElementById('unit-from').value, to = document.getElementById('unit-to').value, outEl = document.getElementById('unit-output-val');
       if (isNaN(val)) { outEl.value = ''; return; }
-      let res;
-      if (cat === 'temp') {
-        res = from === to ? val : (from === '°C' ? val + 273 : val - 273);
-      } else {
-        const base = val * UNITS[cat][from];
-        res = base / UNITS[cat][to];
-      }
+      let res = cat === 'temp' ? (from === to ? val : (from === '°C' ? val + 273 : val - 273)) : (val * UNITS[cat][from]) / UNITS[cat][to];
       outEl.value = (Math.abs(res) < 1e-4 || Math.abs(res) > 1e6) && res !== 0 ? res.toExponential(4) : Number(res.toPrecision(6));
     }
 
     // ==================== MODULE 5: TRAPS & Q&A ====================
     const TRAPS_DATA = [
-      { title: '1. Nhầm góc trong công thức Từ thông $\\Phi = NBS\\cos\\alpha$', desc: 'Đề hay cho góc giữa $\\vec{B}$ và MẶT PHẲNG khung dây (VD: $30^\\circ$). Góc $\\alpha$ trong công thức phải là góc hợp bởi $\\vec{B}$ và PHÁP TUYẾN $\\vec{n}$ ($90^\\circ - 30^\\circ = 60^\\circ$).' },
-      { title: '2. Quên đổi $t(^\\circ\\text{C}) \\to T(\\text{K})$ ở bài Khí lí tưởng', desc: 'Tỉ lệ áp suất, thể tích chỉ đúng với nhiệt độ tuyệt đối $T(\\text{K}) = t(^\\circ\\text{C}) + 273$. Chỉ khi tính độ biến thiên $\\Delta t$ mới giữ nguyên độ C được.' },
-      { title: '3. Nhầm đơn vị $A$ khi tính Cơ năng dao động $W = \\frac{1}{2}kA^2$', desc: 'Li độ $x, A$ đề hay cho bằng $\\text{cm}$, nhưng để $W$ ra $\\text{Joule (J)}$ bắt buộc phải đổi $A$ sang $\\text{m}$!' },
-      { title: '4. Lực đàn hồi cực đại của con lắc lò xo thẳng đứng', desc: 'Tại VTCB lò xo ĐÃ dãn một đoạn $\\Delta l_0 = \\frac{mg}{k}$. Lực đàn hồi cực đại là $k(\\Delta l_0 + A)$, không phải $kA$!' }
+      { title: '1. Nhầm góc trong Từ thông $\\Phi = NBS\\cos\\alpha$', desc: 'Đề cho góc giữa $\\vec{B}$ và MẶT PHẲNG khung ($30^\\circ$) $\\Rightarrow$ Góc với PHÁP TUYẾN $\\vec{n}$ là $90^\\circ - 30^\\circ = 60^\\circ$.' },
+      { title: '2. Quên đổi $t(^\\circ\\text{C}) \\to T(\\text{K})$ ở Khí lí tưởng', desc: 'Luôn phải dùng nhiệt độ tuyệt đối $T(\\text{K}) = t(^\\circ\\text{C}) + 273$.' },
+      { title: '3. Nhầm đơn vị $A$ trong Cơ năng $W = \\frac{1}{2}kA^2$', desc: 'Phải đổi biên độ $A$ từ $\\text{cm}$ sang $\\text{m}$ để $W$ ra $\\text{Joule}$!' },
+      { title: '4. Lực đàn hồi cực đại lò xo thẳng đứng', desc: 'Tại VTCB lò xo đã dãn $\\Delta l_0 = \\frac{mg}{k}$. Vậy $F_{\\text{đh max}} = k(\\Delta l_0 + A)$.' }
     ];
-
     const DEFAULT_POSTS = [
-      {
-        id: 1,
-        author: 'Minh Quân (12A1)',
-        tag: 'Vật lí 12',
-        title: 'Tại sao khi nung nóng đẳng tích thì áp suất lại tăng?',
-        body: 'Trong mô hình động học phân tử, giữ nguyên $V$ mà tăng $T$ thì vì sao $p$ tăng ạ? Công thức $p = \\frac{2}{3}\\mu \\overline{E}_đ$ giải thích thế nào?',
-        replies: ['VTN Mentor: Khi $T$ tăng, động năng trung bình tăng ($\\overline{E}_đ = \\frac{3}{2}k_B T$), phân tử va chạm vào thành bình MẠNH hơn và THƯỜNG XUYÊN hơn trên một đơn vị diện tích $\\Rightarrow$ áp suất $p$ tăng!']
-      },
-      {
-        id: 2,
-        author: 'Thảo Vy (11A3)',
-        tag: 'Vật lí 11',
-        title: 'Mẹo tính nhanh quãng đường lớn nhất trong dao động điều hòa',
-        body: 'Trong thời gian $\\Delta t < T/2$, làm sao tìm $S_{\\max}$ nhanh nhất mà không cần vẽ đường tròn lâu ạ?',
-        replies: ['Dùng công thức đối xứng quanh VTCB: $S_{\\max} = 2A\\sin\\left(\\frac{\\omega\\Delta t}{2}\\right)$ nhé! Nhớ kiểm tra $\\Delta t < T/2$.']
-      }
+      { id: 1, author: 'Minh Quân (12A1)', tag: 'Vật lí 12', title: 'Tại sao nung nóng đẳng tích thì áp suất lại tăng?', body: 'Giữ nguyên $V$ mà tăng $T$ thì vì sao $p$ tăng theo mô hình động học phân tử?', replies: ['VTN Mentor: Khi $T$ tăng, $\\overline{E}_đ = \\frac{3}{2}k_B T$ tăng nên phân tử va chạm vào thành bình mạnh và nhiều hơn $\\Rightarrow p$ tăng!'] }
     ];
-
-    function renderTraps() {
-      const container = document.getElementById('traps-list');
-      container.innerHTML = TRAPS_DATA.map(t => `
-        <div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/30 space-y-1.5">
-          <h4 class="text-sm font-bold text-rose-300">${t.title}</h4>
-          <p class="text-xs text-slate-300 leading-relaxed">${t.desc}</p>
-        </div>
-      `).join('');
-      applyMathToContainer(container);
-    }
-
-    function getPosts() {
-      const saved = localStorage.getItem('vtn_lab_qa_posts');
-      return saved ? JSON.parse(saved) : DEFAULT_POSTS;
-    }
-
-    function savePosts(posts) {
-      localStorage.setItem('vtn_lab_qa_posts', JSON.stringify(posts));
-    }
-
-    function addPost(e) {
-      e.preventDefault();
-      const posts = getPosts();
-      posts.unshift({
-        id: Date.now(),
-        author: document.getElementById('qa-author').value.trim(),
-        tag: document.getElementById('qa-tag').value,
-        title: document.getElementById('qa-title').value.trim(),
-        body: document.getElementById('qa-body').value.trim(),
-        replies: []
-      });
-      savePosts(posts);
-      e.target.reset();
-      renderPosts();
-    }
-
-    function addReply(postId, e) {
-      e.preventDefault();
-      const input = document.getElementById('reply-in-' + postId);
-      const text = input.value.trim();
-      if (!text) return;
-      const posts = getPosts();
-      const p = posts.find(x => x.id === postId);
-      if (p) { p.replies.push(text); savePosts(posts); renderPosts(); }
-    }
-
-    function renderPosts() {
-      const posts = getPosts();
-      const container = document.getElementById('qa-list');
-      container.innerHTML = posts.map(p => `
-        <div class="lab-card p-4 rounded-xl space-y-2.5">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-cyan-300">👤 ${p.author}</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold">${p.tag}</span>
-          </div>
-          <h4 class="font-bold text-sm text-white">${p.title}</h4>
-          <p class="text-xs text-slate-300 leading-relaxed">${p.body}</p>
-          ${p.replies.length > 0 ? `
-            <div class="bg-slate-950/70 rounded-lg p-3 space-y-1.5 border border-slate-800">
-              ${p.replies.map(r => `<div class="text-xs text-emerald-200/90">↳ ${r}</div>`).join('')}
-            </div>
-          ` : ''}
-          <form onsubmit="addReply(${p.id}, event)" class="flex gap-2 pt-1">
-            <input id="reply-in-${p.id}" type="text" placeholder="Viết bình luận / cách giải (hỗ trợ $LaTeX$)..." class="flex-1 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg px-3 py-1.5 text-xs focus:border-cyan-400 outline-none" />
-            <button type="submit" class="bg-slate-800 hover:bg-cyan-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold transition">Gửi</button>
-          </form>
-        </div>
-      `).join('');
-      applyMathToContainer(container);
-    }
+    function renderTraps() { const c = document.getElementById('traps-list'); c.innerHTML = TRAPS_DATA.map(t=>`<div class="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/30 space-y-1.5"><h4 class="text-sm font-bold text-rose-300">${t.title}</h4><p class="text-xs text-slate-300 leading-relaxed">${t.desc}</p></div>`).join(''); applyMathToContainer(c); }
+    function getPosts() { const s = localStorage.getItem('vtn_lab_qa_posts'); return s ? JSON.parse(s) : DEFAULT_POSTS; }
+    function savePosts(p) { localStorage.setItem('vtn_lab_qa_posts', JSON.stringify(p)); }
+    function addPost(e) { e.preventDefault(); const p = getPosts(); p.unshift({ id: Date.now(), author: document.getElementById('qa-author').value.trim(), tag: document.getElementById('qa-tag').value, title: document.getElementById('qa-title').value.trim(), body: document.getElementById('qa-body').value.trim(), replies: [] }); savePosts(p); e.target.reset(); renderPosts(); }
+    function addReply(id, e) { e.preventDefault(); const v = document.getElementById('reply-in-'+id).value.trim(); if (!v) return; const p = getPosts(), x = p.find(i=>i.id===id); if (x) { x.replies.push(v); savePosts(p); renderPosts(); } }
+    function renderPosts() { const c = document.getElementById('qa-list'); c.innerHTML = getPosts().map(p=>`<div class="lab-card p-4 rounded-xl space-y-2.5"><div class="flex items-center justify-between text-xs"><span class="font-bold text-cyan-300">👤 ${p.author}</span><span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold">${p.tag}</span></div><h4 class="font-bold text-sm text-white">${p.title}</h4><p class="text-xs text-slate-300">${p.body}</p>${p.replies.length?`<div class="bg-slate-950/70 rounded-lg p-3 space-y-1.5 border border-slate-800">${p.replies.map(r=>`<div class="text-xs text-emerald-200/90">↳ ${r}</div>`).join('')}</div>`:''}<form onsubmit="addReply(${p.id}, event)" class="flex gap-2 pt-1"><input id="reply-in-${p.id}" type="text" placeholder="Viết bình luận (hỗ trợ $LaTeX$)..." class="flex-1 bg-slate-950 border border-slate-800 text-slate-200 rounded-lg px-3 py-1.5 text-xs outline-none focus:border-cyan-400" /><button type="submit" class="bg-slate-800 hover:bg-cyan-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold">Gửi</button></form></div>`).join(''); applyMathToContainer(c); }
 
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', () => {
@@ -1602,16 +2168,14 @@
       renderTopicDetail();
       renderConstants();
       renderQuizList();
+      selectLabSim('g10_freefall');
       renderCalcInputs();
       renderUnitOptions();
       renderTraps();
       renderPosts();
       applyMathToContainer(document.body);
-
-      updateProjLabels();
-      updateShmParams();
-      stepShm();
     });
   </script>
 </body>
 </html>
+```
